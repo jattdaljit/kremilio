@@ -309,10 +309,18 @@ $('where').addEventListener('click',locate);
 // someone who already allowed location is checked straight away
 if(!framed&&!st.loc)navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted'&&!st.loc)locate();else if(s.state==='denied'){refused=true;spot()}}).catch(()=>{});
 const fee=()=>st.how==='pickup'?'Pickup, no charge':st.near===true?'Free':st.near===false?'Rapido fare, paid to the rider':st.loc?'Kajal will confirm':`Free within ${SHOP.freeKm} km`;
-function message(){const L=lines(),d=day().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}),o=['Hi Kajal! I’d like to place an order.',''];
- L.forEach((l,i)=>o.push(`${i+1}. ${l.x.name} (${l.opt}) × ${l.n} = ${rs(l.price*l.n)}`));o.push('',`*Total: ${rs(total())}*`,`For: ${d}`);
- if(st.how==='pickup')o.push(`Pickup from ${SHOP.place}`);else{const k=st.loc?`, about ${kmText(st.loc.km)} from ${SHOP.place}`:'';o.push(st.near===true?`Delivery: free${k||`, within ${SHOP.freeKm} km of ${SHOP.place}`}`:st.near===false?`Delivery: by Rapido, I’ll pay the fare${k}`:`Delivery: please confirm the charge${k}`);if(st.addr.trim())o.push(`Address: ${st.addr.trim()}`);if(st.loc)o.push(`Map: https://maps.google.com/?q=${st.loc.a},${st.loc.b}`)}
- if(st.note.trim())o.push(`Note: ${st.note.trim()}`);return o.join('\n')}
+// the WhatsApp message: one block for each part, with a blank line between them; *stars* show as bold in WhatsApp
+function message(){
+ const block=(title,...rows)=>[`*${title}*`,...rows].join('\n'),far=st.loc?`About ${kmText(st.loc.km)} from ${SHOP.place}`:'',o=['Hi Kajal! I’d like to place an order.'];
+ lines().forEach((l,i)=>o.push(block(`${i+1}. ${l.x.name}`,l.opt,`${l.n} × ${rs(l.price)} = ${rs(l.price*l.n)}`)));
+ o.push(`*Total: ${rs(total())}*`,block('Day',day().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})));
+ if(st.how==='pickup')o.push(block('Pickup',`From ${SHOP.place}`));
+ else{
+  o.push(block('Delivery',st.near===true?'Free':st.near===false?'By Rapido, I’ll pay the fare':'Please confirm the charge',...(far?[far]:[])));
+  if(st.addr.trim())o.push(block('Address',st.addr.trim()));
+  if(st.loc)o.push(block('Location',`https://maps.google.com/?q=${st.loc.a},${st.loc.b}`))}
+ if(st.note.trim())o.push(block('Note',st.note.trim()));
+ return o.join('\n\n')}
 const head=`<div class="head"><button type="button" class="back" data-back aria-label="Back">${ico('back')}</button><h2 id="c-name">Your order</h2></div>`;
 function cart(){
  const c=$('cart'),L=lines(),y=c.querySelector('.body')?.scrollTop||0;
