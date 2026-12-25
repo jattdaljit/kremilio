@@ -265,7 +265,7 @@ const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),days=()=>[1,
 
 // ---------- menu ----------
 $('tabs').innerHTML=`<a href="#menu">All</a>`+MENU.map(c=>`<a href="#${c.id}">${c.tab}</a>`).join('');
-const card=x=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/art-${x.id}.svg)"><b>${x.name}</b><span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
+const card=x=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/bg-${x.id}.svg)"><b>${x.name}</b><span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
 function menu(tab){
  $('list').innerHTML=MENU.filter(c=>!tab||c.id===tab).map(c=>`<section><h2>${c.name}</h2><p>${c.note}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('')
  +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">${NUTS}</p>`;
@@ -277,7 +277,7 @@ let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.
 // ---------- one item ----------
 let sel;
 function item(id){const x=ITEMS[id];sel={x,p:0,f:false,n:1};
- $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/art-${x.id}.svg)">
+ $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/bg-${x.id}.svg)">
  <div class="info"><h2 id="i-name">${x.name}</h2><p>${x.about}</p>${x.like?'<p class="note">The photo shows a similar flavour.</p>':''}
  ${x.p.length>1?`<fieldset><legend>${x.cat.id==='brownies'||x.cat.id==='muffins'?'Pack':'Size'}</legend>${x.p.map((p,i)=>`<label class="pick"><input type="radio" name="p" id="p${i}" value="${i}"${i?'':' checked'}><span>${x.packs[i]}${x.cat.serves?`<small>${x.cat.serves[i]}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`:`<p>${x.packs[0]}</p>`}
  ${x.fudgy?`<fieldset><legend>Texture</legend><label class="pick"><input type="radio" name="f" id="f0" value="" checked><span>Cakey</span></label><label class="pick"><input type="radio" name="f" id="f1" value="1"><span>Fudgy</span><b>+ ${rs(FUDGY)}</b></label></fieldset>`:''}
