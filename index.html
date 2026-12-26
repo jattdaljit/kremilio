@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Krémilio by Kajal</title>
-<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Shows the bakery name and the menu right away: plum cake, brownies, brownie tubs, cheesecakes and muffins. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. White and violet, minimal. Also: food ordering menu, bakery shop, cart and checkout.">
+<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a big plum cake and how to order, then the menu: plum cake, brownies, brownie tubs, cheesecakes and muffins. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Burgundy, ivory and gold, minimal. Also: food ordering menu, bakery shop, cart and checkout.">
 <meta name="description" content="Order eggless plum cake, brownies, cheesecakes and muffins, made fresh in Hyderabad. Place your order on WhatsApp.">
 <meta property="og:title" content="Krémilio by Kajal">
 <meta property="og:description" content="Eggless plum cake, brownies, cheesecakes and muffins, made fresh on order in Hyderabad.">
@@ -66,10 +66,12 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .hero h1 span{display:block}.hero h1 span+span{text-align:right}
 .hero .cake{width:min(94vw,48svh,470px);margin:calc(min(36vw,18svh,190px)*-.2) 0 auto;filter:drop-shadow(0 26px 22px #1c0408b0);animation:land .9s var(--out) both}
 @keyframes land{from{transform:translateY(-46px) scale(.94);opacity:0}}
-.hero p{margin-top:16px;font-size:18px}
+.hero p{position:relative;z-index:1;margin-top:16px;font-size:18px}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;background:var(--v);color:var(--cream);font-weight:600;font-size:18px;text-decoration:none;text-align:center;transition:transform .15s}
 .big:active{transform:scale(.97)}
 .hero .big{margin-top:14px;background:var(--cream);color:var(--deep)}
+/* short phones: everything down to the button fits on the first screen */
+@media(max-height:700px){.hero{padding:16px 0 12px}.hero>img:first-child{width:66px}.hero h1{margin-top:14px;font-size:min(33vw,16svh)}.hero .cake{width:min(86vw,44svh);margin-top:calc(min(33vw,16svh)*-.2)}.hero p{margin-top:10px;font-size:17px}.hero .big{margin-top:10px;min-height:52px}}
 .about{max-width:660px;margin:auto;padding:40px 22px 0}
 .about h2{font-size:28px;margin-bottom:10px}
 .about ol,.about dl{margin:0 0 38px;padding:0;list-style:none}
@@ -182,12 +184,12 @@ textarea::placeholder{color:#8a6d63}
 
 <div id="app">
 <main>
- <div id="menu">
+ <div id="menu" hidden>
   <header class="top"><div><h1>Krémilio <span>by Kajal</span></h1><p>100% eggless bakes, made fresh on order</p><img src="img/cake.webp" alt="" width="1100" height="670"></div><button type="button" class="where" id="where" data-loc></button></header>
   <nav class="tabs" aria-label="Menu categories"><div id="tabs"></div></nav>
   <div class="list" id="list"></div>
  </div>
- <div id="home" class="home" hidden>
+ <div id="home" class="home">
   <div class="hero"><img src="img/logo.webp" alt="Krémilio by Kajal, krafted to be cherished" width="420" height="420">
    <h1 aria-label="Plum cake"><span>Plum</span><span>cake</span></h1><img class="cake" src="img/cake.webp" alt="Whole plum cake topped with nuts and dried fruit" width="1100" height="670">
    <p>100% eggless, made fresh in Hyderabad</p><a class="big" href="#menu">See the menu</a></div>
@@ -344,17 +346,17 @@ $('cart').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!
  else if('loc'in d)return locate();else if('new'in d){st=fresh();save();bar();where();marks();return go('menu')}else hit=false;
  if(hit){save();cart()}if(b.id==='placeit')setTimeout(()=>go('sent'),350)});
 
-// ---------- moving between pages; the phone's back button works too ----------
+// ---------- moving between pages; the site opens on Home, and the phone's back button works too ----------
 const trail=[];let now=null,base='menu';
 const go=h=>{if(location.hash==='#'+h)return route();location.hash=h},back=()=>{if(trail.length)history.back();else go(base)};
 addEventListener('click',e=>{if(e.target.closest('[data-back]')||e.target===$('shade'))back()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shade').hidden)back()});
 function route(){
- let h=location.hash.slice(1)||'menu';const id=h.startsWith('item-')&&h.slice(5);if(!(id?ITEMS[id]:['menu','home','cart','sent'].includes(h)||MENU.some(c=>c.id===h)))h='menu';if(h==='sent'&&!count())h='cart';
+ let h=location.hash.slice(1)||'home';const id=h.startsWith('item-')&&h.slice(5);if(!(id?ITEMS[id]:['menu','home','cart','sent'].includes(h)||MENU.some(c=>c.id===h)))h='home';if(h==='sent'&&!count())h='cart';
  if(now!==null&&h!==now){if(trail[trail.length-1]===h)trail.pop();else trail.push(now)}
  const was=now;now=h;const over=id||h==='cart'||h==='sent',wasItem=was?.startsWith('item-')&&was.slice(5),pic=i=>i&&document.querySelector(`[data-pic="${i}"]`);
  const draw=()=>{
-  if(!over&&(h!==base||was===null)){base=h;$('home').hidden=h!=='home';$('menu').hidden=h==='home';if(h!=='home'){const y=$('menu').querySelector('.top').offsetHeight;menu(h==='menu'?'':h);if(was!==null&&scrollY>y)scrollTo(0,y)}else scrollTo(0,0)}
-  if(was===null&&over)menu('');
+  if(!over&&(h!==base||was===null)){const top=base==='home';base=h;$('home').hidden=h!=='home';$('menu').hidden=h==='home';if(h!=='home'){const y=$('menu').querySelector('.top').offsetHeight;menu(h==='menu'?'':h);if(top)scrollTo(0,0);else if(was!==null&&scrollY>y)scrollTo(0,y)}else scrollTo(0,0)}
+  if(was===null&&over){menu('');$('home').hidden=true;$('menu').hidden=false} // opened from a link to one item or the cart
   if(id)item(id);if(h==='cart')cart();if(h==='sent')sent();$('item').hidden=!id;$('cart').hidden=!(h==='cart'||h==='sent');$('shade').hidden=!over;$('app').inert=over;document.documentElement.classList.toggle('lock',!!over);
   for(const [e,on] of [['n-home',base==='home'],['n-menu',base!=='home']])on?$(e).setAttribute('aria-current','page'):$(e).removeAttribute('aria-current');
   all('[data-pic]').forEach(i=>i.style.viewTransitionName='');if(wasItem&&!over){const p=pic(wasItem);if(p)p.style.viewTransitionName='pic'}
