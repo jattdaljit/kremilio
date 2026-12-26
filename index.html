@@ -209,7 +209,7 @@ textarea::placeholder{color:#8a6d63}
 <script>
 {
 /* ============ Change these to run the shop ============ */
-const SHOP={phone:'917093990902',place:'Kondapur',lat:17.463,lng:78.360,freeKm:3}; // lat and lng: the kitchen, for the free delivery check
+const SHOP={phone:'917093990902',place:'Kondapur',lat:17.472,lng:78.346,freeKm:3}; // lat and lng: the kitchen to within about 100 m, for the free delivery check
 const FUDGY=50; // extra per pack of brownies
 const NUTS='All items contain dairy, nuts and gluten.';
 /* Each item: id, name, description, photo, prices (one for each pack). like:1 means the photo is of a similar flavour. */
@@ -290,6 +290,8 @@ $('item').addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n
  if(e.target.closest('#i-add')){put(`${sel.x.id}|${sel.p}|${sel.f?'f':''}`,sel.n);back();toast('Added to your cart')}});
 
 // ---------- cart and checkout ----------
+const about=km=>(km<.1?'':'about ')+kmText(km);
+const isFree=km=>km<=SHOP.freeKm?true:km>40?null:false; // true: free, false: the customer pays, null: too far, ask first
 const far=(a,b)=>{const r=Math.PI/180,h=Math.sin((a-SHOP.lat)*r/2)**2+Math.cos(a*r)*Math.cos(SHOP.lat*r)*Math.sin((b-SHOP.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const kmText=k=>k<.1?'less than 100 m':k<10?k.toFixed(1)+' km':Math.round(k)+' km';
 // a page inside another page, as on claude.ai, is never given a location: the button then explains that and shows the fixed message
@@ -297,7 +299,7 @@ const canLocate='geolocation'in navigator,framed=self!==top;let looking=false,re
 function place(){
  const L=st.loc,near=st.near;
  if(looking)return`<div class="loc" role="status"><b>Finding your location</b><p>Allow it if your phone asks.</p></div>`;
- if(L)return`<div class="loc ${near?'yes':'no'}"><b>${near?'Delivery is free for you':near===null?'Check with Kajal first':'You pay the Rapido fare'}</b><p>You’re about ${kmText(L.km)} from ${SHOP.place}. ${near?'':near===null?'That may be too far to deliver. ':'We send it by Rapido and you pay the rider. '}${L.acc>1000?'Your location is only approximate, so Kajal will confirm. ':''}Your map location will be added to the WhatsApp message.</p><button type="button" class="link" data-unloc>Remove my location</button></div>`;
+ if(L)return`<div class="loc ${near?'yes':'no'}"><b>${near?'Delivery is free for you':near===null?'Check with Kajal first':'You pay the Rapido fare'}</b><p>You’re ${about(L.km)} away. ${near?'':near===null?'That may be too far to deliver. ':'We send it by Rapido and you pay the rider. '}${L.acc>1000?'Your location is only approximate, so Kajal will confirm. ':''}Your map location will be added to the WhatsApp message.</p><button type="button" class="link" data-unloc>Remove my location</button></div>`;
  if(!canLocate||refused)return`<div class="loc"><b>Free within ${SHOP.freeKm} km of ${SHOP.place}</b><p>${refused&&framed?'Your location can’t be read on this link. ':''}Further away, we send it by Rapido and you pay the fare. Kajal will confirm it on WhatsApp.</p>${canLocate&&!framed?`<button type="button" class="link" data-loc>Try my location again</button>`:''}</div>`;
  return`<div class="loc"><b>Is delivery free for you?</b><p>It’s free within ${SHOP.freeKm} km of ${SHOP.place}. Share your location and we’ll check the distance.</p><button type="button" class="big" data-loc>${ico('pin')}Use my current location</button></div>`}
 // the line in the header: one tap to check, then the answer
@@ -305,14 +307,14 @@ function where(){const L=st.loc,n=st.near,[a,b]=looking?['Finding your location'
 // redraws only the delivery parts, so an address being typed is left alone
 const spot=()=>{where();const e=now==='cart'&&$('cart').querySelector('.loc');if(!e||st.how!=='delivery')return;e.outerHTML=place();$('fee').textContent=fee();$('placeit').href=wa(message())};
 function locate(){if(looking||!canLocate)return;looking=true;spot();const done=()=>{looking=false;save();spot()};
- navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:b,accuracy:c}=p.coords,km=far(a,b);refused=false;st.loc={a:+a.toFixed(5),b:+b.toFixed(5),km,acc:c};st.near=km<=SHOP.freeKm?true:km>40?null:false;done()},e=>{refused=true;done();toast(framed?'Your location can’t be read on this link':e.code===1?'Location is turned off for this site':'Couldn’t find your location',3200)},{enableHighAccuracy:true,timeout:12000,maximumAge:6e4})}
+ navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:b,accuracy:c}=p.coords,km=far(a,b);refused=false;st.loc={a:+a.toFixed(5),b:+b.toFixed(5),km,acc:c};st.near=isFree(km);done()},e=>{refused=true;done();toast(framed?'Your location can’t be read on this link':e.code===1?'Location is turned off for this site':'Couldn’t find your location',3200)},{enableHighAccuracy:true,timeout:12000,maximumAge:6e4})}
 $('where').addEventListener('click',locate);
 // someone who already allowed location is checked straight away
 if(!framed&&!st.loc)navigator.permissions?.query({name:'geolocation'}).then(s=>{if(s.state==='granted'&&!st.loc)locate();else if(s.state==='denied'){refused=true;spot()}}).catch(()=>{});
 const fee=()=>st.how==='pickup'?'Pickup, no charge':st.near===true?'Free':st.near===false?'Rapido fare, paid to the rider':st.loc?'Kajal will confirm':`Free within ${SHOP.freeKm} km`;
 // the WhatsApp message: one block for each part, with a blank line between them; *stars* show as bold in WhatsApp
 function message(){
- const block=(title,...rows)=>[`*${title}*`,...rows].join('\n'),far=st.loc?`About ${kmText(st.loc.km)} from ${SHOP.place}`:'',o=['Hi Kajal! I’d like to place an order.'];
+ const block=(title,...rows)=>[`*${title}*`,...rows].join('\n'),far=st.loc?`I’m ${about(st.loc.km)} away`:'',o=['Hi Kajal! I’d like to place an order.'];
  lines().forEach((l,i)=>o.push(block(`${i+1}. ${l.x.name}`,l.opt,`${l.n} × ${rs(l.price)} = ${rs(l.price*l.n)}`)));
  o.push(`*Total: ${rs(total())}*`,block('Day',day().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})));
  if(st.how==='pickup')o.push(block('Pickup',`From ${SHOP.place}`));
@@ -362,6 +364,7 @@ function route(){
  if(over){$('toast').classList.remove('on');setTimeout(()=>$(id?'item':'cart').querySelector('.back,.big')?.focus({preventScroll:true}),60)}}
 addEventListener('hashchange',route);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+if(st.loc){st.loc.km=far(st.loc.a,st.loc.b);st.near=isFree(st.loc.km)} // a saved location is measured again, in case the kitchen's point has changed
 bar();where();ask();route();
 hot?.ready?.(d=>{if(d&&d.cart&&!Object.keys(st.cart).length){st={...st,...d};bar();where();marks();if(now==='cart')cart()}});
 }
