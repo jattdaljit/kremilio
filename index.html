@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Krémilio by Kajal</title>
-<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a big plum cake and how to order, then the menu: plum cake, brownies, brownie tubs, cheesecakes and muffins. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Burgundy, ivory and gold, minimal. Also: food ordering menu, bakery shop, cart and checkout.">
+<script>/* New Year look: switches itself off after this date */ if(Date.now()<Date.parse('2027-01-11T00:00:00+05:30'))document.documentElement.className='ny'</script>
+<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a big plum cake and how to order, then the menu: plum cake, brownies, brownie tubs, cheesecakes and muffins. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Burgundy, ivory and gold, minimal, with a Happy New Year 2027 look until 10 January 2027. Also: food ordering menu, bakery shop, cart and checkout.">
 <meta name="description" content="Order eggless plum cake, brownies, cheesecakes and muffins, made fresh in Hyderabad. Place your order on WhatsApp.">
 <meta property="og:title" content="Krémilio by Kajal">
 <meta property="og:description" content="Eggless plum cake, brownies, cheesecakes and muffins, made fresh on order in Hyderabad.">
@@ -72,6 +73,20 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .hero .big{margin-top:14px;background:var(--cream);color:var(--deep)}
 /* short phones: everything down to the button fits on the first screen */
 @media(max-height:700px){.hero{padding:16px 0 12px}.hero>img:first-child{width:66px}.hero h1{margin-top:14px;font-size:min(33vw,16svh)}.hero .cake{width:min(86vw,44svh);margin-top:calc(min(33vw,16svh)*-.2)}.hero p{margin-top:10px;font-size:17px}.hero .big{margin-top:10px;min-height:52px}}
+.fest,.sky{display:none}
+/* New Year look: gold fireworks behind the cake, drawn with the logo's four-point star */
+.ny .plain{display:none}.ny .fest{display:revert}
+.ny .hero,.ny .top div{isolation:isolate}
+.ny .sky{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;translate:-50% -50%;fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round}
+.sky path{stroke-dasharray:1;stroke-dashoffset:0;animation:burst 1.3s var(--out) both}
+.sky g{fill:var(--gold);stroke:none;transform-origin:0 0;animation:open 1.3s var(--out) both}
+.sky .s{fill:var(--gold);stroke:none;animation:glint 5s ease-in-out infinite}
+@keyframes burst{from{stroke-dashoffset:1;opacity:0}}@keyframes open{from{transform:scale(.1);opacity:0}}@keyframes glint{50%{opacity:.25}}
+.hero .wish{margin-top:20px;font-family:var(--serif);font-size:clamp(28px,8.400vw,40px);line-height:1.1}
+.ny .hero h1{margin-top:6px;padding:0 12px;text-align:center;font-size:min(43vw,23svh,225px);line-height:.86;letter-spacing:-.045em}
+.ny .hero .cake{margin-top:calc(min(43vw,23svh,225px)*-.2)}
+@media(max-height:700px){.hero .wish{margin-top:12px;font-size:27px}.ny .hero h1{margin-top:4px;font-size:min(39vw,20svh)}.ny .hero .cake{margin-top:calc(min(39vw,20svh)*-.2)}}
 .about{max-width:660px;margin:auto;padding:40px 22px 0}
 .about h2{font-size:28px;margin-bottom:10px}
 .about ol,.about dl{margin:0 0 38px;padding:0;list-style:none}
@@ -185,14 +200,14 @@ textarea::placeholder{color:#8a6d63}
 <div id="app">
 <main>
  <div id="menu" hidden>
-  <header class="top"><div><h1>Krémilio <span>by Kajal</span></h1><p>100% eggless bakes, made fresh on order</p><img src="img/cake.webp" alt="" width="1100" height="670"></div><button type="button" class="where" id="where" data-loc></button></header>
+  <header class="top"><div><h1>Krémilio <span>by Kajal</span></h1><p class="plain">100% eggless bakes, made fresh on order</p><p class="fest">Happy New Year!<br>100% eggless bakes</p><img src="img/cake.webp" alt="" width="1100" height="670"><div class="sky" data-sky="59,24,104 98,16,96|47,72 53,50 68,10 80,88 40,12" aria-hidden="true"></div></div><button type="button" class="where" id="where" data-loc></button></header>
   <nav class="tabs" aria-label="Menu categories"><div id="tabs"></div></nav>
   <div class="list" id="list"></div>
  </div>
  <div id="home" class="home">
   <div class="hero"><img src="img/logo.webp" alt="Krémilio by Kajal, krafted to be cherished" width="420" height="420">
-   <h1 aria-label="Plum cake"><span>Plum</span><span>cake</span></h1><img class="cake" src="img/cake.webp" alt="Whole plum cake topped with nuts and dried fruit" width="1100" height="670">
-   <p>100% eggless, made fresh in Hyderabad</p><a class="big" href="#menu">See the menu</a></div>
+   <h1 class="plain" aria-label="Plum cake"><span>Plum</span><span>cake</span></h1><p class="fest wish">Happy New Year</p><h1 class="fest">2027</h1><img class="cake" src="img/cake.webp" alt="Whole plum cake topped with nuts and dried fruit" width="1100" height="670">
+   <p>100% eggless, made fresh in Hyderabad</p><a class="big" href="#menu">See the menu</a><div class="sky" data-sky="12,17,150 87,13,118 91,43,86 7,50,92|24,31 78,29 72,6 95,27 4,33 70,52 30,56" aria-hidden="true"></div></div>
   <div class="about">
    <h2>How to order</h2>
    <ol><li><i>1</i>Open an item, choose the size and add it to your cart.</li><li><i>2</i>Tap Place order. WhatsApp opens with your order typed in.</li><li><i>3</i>Press send, and Kajal confirms it with you.</li></ol>
@@ -253,6 +268,10 @@ const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll
 const rs=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ico=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const wa=t=>`https://wa.me/${SHOP.phone}?text=${encodeURIComponent(t)}`,ask=()=>all('[data-ask]').forEach(a=>{a.href=wa(a.dataset.ask);a.target='_blank';a.rel='noopener'});
 const ITEMS={};MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,fudgy:c.fudgy&&!x.plain}}));
+
+// ---------- New Year fireworks: "x,y,size" for each burst, then "x,y" for each star, in % of the space ----------
+if(document.documentElement.classList.contains('ny'))all('[data-sky]').forEach(el=>{const [b,s]=el.dataset.sky.split('|').map(t=>t.split(' ').map(q=>q.split(',').map(Number))),star='M0-6C.5-2 2-.5 6 0 2 .5 .5 2 0 6-.5 2-2 .5-6 0-2-.5-.5-2 0-6Z';
+ el.innerHTML=b.map(([x,y,w],i)=>{const n=16,d=`style="animation-delay:${.25+i*.28}s"`,at=(k,r)=>{const a=k*2*Math.PI/n+i*.2;return `${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`};let rays='',dots='';for(let k=0;k<n;k++){const long=k%2===0;rays+=`<path pathLength="1" ${d} d="M${at(k,12)}L${at(k,long?37:26)}"/>`;dots+=long?`<path d="${star}" transform="translate(${at(k,44).replace(' ',',')}) scale(.62)" style="animation:none"/>`:`<circle cx="${at(k,31.5).split(' ')[0]}" cy="${at(k,31.5).split(' ')[1]}" r="1.3"/>`}return `<svg viewBox="-50 -50 100 100" style="left:${x}%;top:${y}%;width:${w}px;opacity:${[.62,.5,.42,.36][i]}">${rays}<g ${d}>${dots}</g></svg>`}).join('')+s.map(([x,y],i)=>`<svg viewBox="-6 -6 12 12" style="left:${x}%;top:${y}%;width:${[13,9,11,8,10][i%5]}px"><path class="s" d="${star}" style="animation-delay:${-i*1.1}s"/></svg>`).join('')});
 
 // ---------- the order, remembered on this phone for three days ----------
 const KEY='kremilio-order',fresh=()=>({cart:{},how:'delivery',near:null,loc:null,addr:'',note:'',day:null,at:Date.now()});
