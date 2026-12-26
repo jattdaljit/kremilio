@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Krémilio by Kajal</title>
 <script>/* New Year look: switches itself off after this date */ if(Date.now()<Date.parse('2027-01-11T00:00:00+05:30'))document.documentElement.className='ny'</script>
-<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a big plum cake and how to order, then the menu: plum cake, brownies, brownie tubs, cheesecakes and muffins. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Burgundy, ivory and gold, minimal, with a Happy New Year 2027 look until 10 January 2027. Also: food ordering menu, bakery shop, cart and checkout.">
-<meta name="description" content="Order eggless plum cake, brownies, cheesecakes and muffins, made fresh in Hyderabad. Place your order on WhatsApp.">
+<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a New Year countdown, a sliding row of bakes and how to order, then the menu: brownies, brownie tubs, cheesecakes, muffins and seasonal plum cake. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Allergen icons and egg marks. Burgundy, ivory and gold, minimal, with a Happy New Year 2027 look until 10 January 2027. Also: food ordering menu, bakery shop, cart and checkout.">
+<meta name="description" content="Order eggless brownies, cheesecakes, muffins and plum cake, made fresh in Hyderabad. Place your order on WhatsApp.">
 <meta property="og:title" content="Krémilio by Kajal">
-<meta property="og:description" content="Eggless plum cake, brownies, cheesecakes and muffins, made fresh on order in Hyderabad.">
+<meta property="og:description" content="Eggless brownies, cheesecakes, muffins and plum cake, made fresh on order in Hyderabad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#35080f">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
@@ -32,7 +32,8 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .top h1{font-size:clamp(44px,12.500vw,64px);line-height:1}
 .top h1 span{display:block;margin-top:2px;font-size:.56em;color:var(--gold)}
 .top p{max-width:17ch;margin-top:10px;font-size:16px;line-height:1.35;color:#f0dccb}
-.top img{position:absolute;right:calc(var(--gut) - 74px);top:50%;width:clamp(210px,58vw,300px);translate:0 -46%;max-width:none}
+.top img{position:absolute;right:var(--gut);top:50%;width:clamp(104px,30vw,150px);translate:0 -50%}
+.top .insta{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-top:4px;font-weight:600;color:var(--gold);text-decoration:none}.top .insta svg{width:19px;height:19px}
 .where{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px var(--gut);background:#2405094d;border-top:1px solid #c29a5559;text-align:left;font-weight:600;line-height:1.3}
 .where svg{width:21px;height:21px;color:var(--gold)}.where em{margin-left:auto;flex:none;font-style:normal;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .tabs{position:sticky;top:0;z-index:5;background:#fdf6ecf5;border-bottom:1px solid var(--line)}
@@ -54,6 +55,18 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .view{position:absolute;right:9px;top:calc(100cqw - 45px);min-width:68px;height:36px;padding:0 15px;border-radius:18px;background:var(--v);color:var(--cream);display:grid;place-items:center;box-shadow:0 3px 12px #2f101338;font-style:normal;font-weight:700;font-size:15.500px}
 .card{container-type:inline-size}
 .card img{transition:transform .2s}.card a:active img{transform:scale(.97)}
+.list .season{margin-top:40px;padding:24px 16px 26px;border-radius:24px;background:radial-gradient(90% 60% at 50% 100%,#8a2032,#5e1220 60%,var(--deep));color:var(--cream);box-shadow:inset 0 0 0 5px var(--deep),inset 0 0 0 6px #c29a5599}
+.list section.season::before{display:none}
+.season h2{color:var(--gold)}.season h2+p,.season .card span{color:#ecd2c0}
+.season .tag{float:right;display:flex;align-items:center;gap:7px;min-height:32px;padding:0 13px;border-radius:99px;background:var(--gold);color:var(--deep);font-weight:600;font-size:15px}
+.star{width:12px;height:12px;fill:currentColor;stroke:none}.tabs .star{margin-right:7px;color:var(--rule)}
+.egg{fill:none;stroke-width:1.800;background:#fff;border-radius:4px;width:20px;height:20px;vertical-align:-4px}.egg circle,.egg .t{fill:currentColor;stroke:none}
+.green{color:#0d8a3e}.yellow{color:#d99a00}.red{color:#b3261e}
+.card .egg{position:absolute;right:9px;top:9px;width:22px;height:22px}
+.has,.has div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--ink);font-size:15px}.has{column-gap:22px}
+.has span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.has .kind{font-weight:600}.has em{font-style:normal;color:var(--mut)}
+.has svg:not(.egg){width:21px;height:21px;stroke-width:1.600;color:var(--v)}
+.list>.has{justify-content:space-between;padding:15px 0 0}
 .help{display:flex;align-items:center;gap:14px;margin-top:36px;padding:18px;border-radius:18px;background:var(--soft);text-decoration:none;line-height:1.35}
 .help svg{flex:none;width:28px;height:28px;color:var(--v)}
 .help b{display:block;font-weight:600}
@@ -63,18 +76,31 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .home{padding-bottom:110px}
 .hero{position:relative;background:radial-gradient(80% 50% at 50% 66%,#8a2032,#5e1220 58%,var(--deep));color:var(--cream);min-height:min(calc(100svh - 74px),780px);display:flex;flex-direction:column;align-items:center;padding:26px 0 30px;overflow:hidden}
 .hero>img:first-child{width:92px}
-.hero h1{align-self:stretch;max-width:600px;width:100%;margin:22px auto 0;padding:0 24px;font-size:min(36vw,18svh,190px);line-height:.8;letter-spacing:-.035em;color:var(--gold)}
-.hero h1 span{display:block}.hero h1 span+span{text-align:right}
-.hero .cake{width:min(94vw,48svh,470px);margin:calc(min(36vw,18svh,190px)*-.2) 0 auto;filter:drop-shadow(0 26px 22px #1c0408b0);animation:land .9s var(--out) both}
-@keyframes land{from{transform:translateY(-46px) scale(.94);opacity:0}}
-.hero p{position:relative;z-index:1;margin-top:16px;font-size:18px}
+.hero h1{margin-top:20px;padding:0 24px;max-width:12ch;text-align:center;font-size:clamp(38px,11vw,62px);line-height:1.02;color:var(--gold)}
+/* the sliding row of bakes, each in an arch like the one on the logo */
+.slide{align-self:stretch;margin:auto 0;padding:20px 0 4px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.slide:active{cursor:grabbing}
+.slide>div{display:flex;width:max-content;will-change:transform}
+.slide a{--h:clamp(118px,27svh,244px);flex:none;width:calc(var(--h)*.86);margin-right:16px;text-decoration:none;text-align:center;-webkit-user-drag:none;-webkit-touch-callout:none}
+.slide i{display:flex;align-items:flex-end;position:relative;height:var(--h);padding:0 9px 5%;border-radius:999px 999px 16px 16px;background:var(--plate);box-shadow:inset 0 0 0 5px #fbf1e2,inset 0 0 0 6px #c29a5599}
+.slide i img{width:100%;pointer-events:none}
+.slide .egg{position:absolute;right:13px;bottom:13px;width:18px;height:18px}
+.slide b{display:block;margin-top:9px;font-weight:500;font-size:15px;line-height:1.25;text-wrap:balance;color:#f3e1cf}
+/* countdown to the New Year */
+.count{display:flex;margin:10px 0 0;padding:0}
+.count div{width:70px;text-align:center;border-left:1px solid #c29a5559}.count div:first-child{border:0}
+.count dd{margin:0;font-family:var(--serif);font-size:30px;line-height:1.05}.count dt{font-size:14px;color:#ecd2c0}
+.count div{display:flex;flex-direction:column-reverse}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;background:var(--v);color:var(--cream);font-weight:600;font-size:18px;text-decoration:none;text-align:center;transition:transform .15s}
 .big:active{transform:scale(.97)}
 .hero .big{margin-top:14px;background:var(--cream);color:var(--deep)}
 /* short phones: everything down to the button fits on the first screen */
-@media(max-height:700px){.hero{padding:16px 0 12px}.hero>img:first-child{width:66px}.hero h1{margin-top:14px;font-size:min(33vw,16svh)}.hero .cake{width:min(86vw,44svh);margin-top:calc(min(33vw,16svh)*-.2)}.hero p{margin-top:10px;font-size:17px}.hero .big{margin-top:10px;min-height:52px}}
+@media(max-height:700px){.hero{padding:14px 0 12px}.hero>img:first-child{width:62px}.hero h1{margin-top:12px}.slide{padding-top:12px}.slide b{display:none}.count{margin-top:6px}.count dd{font-size:25px}.count dt{font-size:13.500px}.hero .big{margin-top:10px;min-height:50px}}
+@media(min-width:760px) and (max-height:900px){.hero{padding-top:18px}.hero>img:first-child{width:74px}.hero .wish{margin-top:10px;font-size:32px}.ny .hero h1{font-size:15svh}.slide{padding-top:14px}.slide a{--h:clamp(112px,22svh,200px)}.hero .big{margin-top:8px}}
+@media(min-width:760px) and (max-height:760px){.hero{padding-top:12px}.hero>img:first-child{width:60px}.hero .wish{margin-top:6px;font-size:28px}.count{margin-top:4px}.count dd{font-size:26px}.slide{padding-top:10px}.slide b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;margin-top:6px}.hero .big{min-height:48px;margin-top:4px}}
+@media(min-width:760px) and (max-height:640px){.ny .hero h1{font-size:13svh}.slide b{display:none}}
 .fest,.sky{display:none}
-/* New Year look: gold fireworks behind the cake, drawn with the logo's four-point star */
+/* New Year look: gold fireworks behind the bakes, drawn with the logo's four-point star */
 .ny .plain{display:none}.ny .fest{display:revert}
 .ny .hero,.ny .top div{isolation:isolate}
 .ny .sky{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -83,15 +109,20 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .sky g{fill:var(--gold);stroke:none;transform-origin:0 0;animation:open 1.3s var(--out) both}
 .sky .s{fill:var(--gold);stroke:none;animation:glint 5s ease-in-out infinite}
 @keyframes burst{from{stroke-dashoffset:1;opacity:0}}@keyframes open{from{transform:scale(.1);opacity:0}}@keyframes glint{50%{opacity:.25}}
-.hero .wish{margin-top:20px;font-family:var(--serif);font-size:clamp(28px,8.400vw,40px);line-height:1.1}
-.ny .hero h1{margin-top:6px;padding:0 12px;text-align:center;font-size:min(43vw,23svh,225px);line-height:.86;letter-spacing:-.045em}
-.ny .hero .cake{margin-top:calc(min(43vw,23svh,225px)*-.2)}
-@media(max-height:700px){.hero .wish{margin-top:12px;font-size:27px}.ny .hero h1{margin-top:4px;font-size:min(39vw,20svh)}.ny .hero .cake{margin-top:calc(min(39vw,20svh)*-.2)}}
+.hero .wish{margin-top:16px;font-family:var(--serif);font-size:clamp(28px,8.400vw,38px);line-height:1.1}
+.ny .hero h1{margin-top:4px;padding:0;max-width:none;font-size:min(40vw,18.500svh,160px);line-height:.86;letter-spacing:-.045em}
+@media(max-height:700px){.hero .wish{margin-top:9px;font-size:26px}.ny .hero h1{margin-top:2px;font-size:min(34vw,16svh)}}
+.follow{display:grid;justify-items:center;gap:4px;padding:30px 22px 32px;background:var(--soft);border-bottom:1px solid var(--line);text-align:center;text-decoration:none}
+.follow>svg{width:34px;height:34px;stroke-width:1.500;color:var(--rule)}
+.follow b{font:400 clamp(30px,8.600vw,40px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--v)}
+.follow span{color:var(--mut)}
+.follow .big{margin-top:14px;min-height:50px;font-size:17px;color:var(--cream)}
 .about{max-width:660px;margin:auto;padding:40px 22px 0}
 .about h2{font-size:28px;margin-bottom:10px}
 .about ol,.about dl{margin:0 0 38px;padding:0;list-style:none}
 .about li,.about dl div{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .about li i{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px #c29a5599;color:var(--v);font:600 16px/30px var(--sans);text-align:center}
+.about .has{padding:16px 0;border-top:1px solid var(--line);font-size:16px}.about .has svg:not(.egg){width:25px;height:25px}
 .about dt{flex:0 0 104px;color:var(--mut)}.about dd{margin:0}
 
 /* bottom bar */
@@ -119,7 +150,9 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .info{padding:22px 20px 28px}
 .info h2{font-size:32px}
 .info>p{color:var(--mut);margin-top:8px;font-size:17px}
-.info .note{font-size:15px}
+.info .note{font-size:15px}.info .has{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+#item .pic+.egg{position:absolute;z-index:2;right:16px;top:16px;width:26px;height:26px}
+.shot{position:relative}.ref{position:absolute;left:12px;bottom:12px;padding:3px 9px;border-radius:8px;background:#fffbf5d9;color:var(--mut);font-size:14px}
 fieldset{border:0;margin:24px 0 0;padding:0}legend{font-weight:600;font-size:17px;padding:0;margin-bottom:4px}
 .pick{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line);cursor:pointer}
 .pick input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid #c9b19c;border-radius:50%;flex:none;transition:border .15s}
@@ -136,7 +169,7 @@ fieldset{border:0;margin:24px 0 0;padding:0}legend{font-weight:600;font-size:17p
 #cart .body>div{padding:0 18px 30px}
 .line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .line img{grid-row:1/4;width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--plate)}
-.line b{font-weight:600;line-height:1.25}.line small{grid-column:2/4;color:var(--mut);font-size:15px}
+.line b{font-weight:600;line-height:1.25}.line .egg{width:17px;height:17px;margin-left:7px;vertical-align:-3px}.line small{grid-column:2/4;color:var(--mut);font-size:15px}
 .line div{grid-column:2/4;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .rm{min-height:44px;padding:0 4px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--v);text-decoration:none}
@@ -163,11 +196,12 @@ textarea::placeholder{color:#8a6d63}
 #cart .foot{flex-direction:column;gap:7px;align-items:stretch}#cart .foot p{text-align:center;color:var(--mut);font-size:14.500px}
 .none{display:grid;justify-items:center;gap:14px;text-align:center;padding:12vh 24px!important}
 .none img{width:200px;opacity:.9}.none h3{font-size:28px}.none p{color:var(--mut);max-width:30ch}
-.none .big{width:min(100%,320px)}
+.none .big{width:min(100%,320px)}.none .link svg{width:21px;height:21px;margin-right:8px}
 .scan{display:grid;justify-items:center;padding-top:20px!important}
 .code{width:min(100%,var(--w,300px));aspect-ratio:1;padding:6px;background:#fff;border-radius:22px;outline:1px solid var(--rule);outline-offset:-1px;box-shadow:0 0 0 5px var(--paper),0 0 0 6px #c29a5599;margin:8px 0 6px}
 .code svg{display:block;width:100%;height:100%;fill:#35080f;stroke:none;shape-rendering:crispEdges}
 .code p{display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:var(--mut)}
+.scan .say{margin-top:12px;color:var(--mut);text-align:center;max-width:40ch}
 .scan .sum{margin-top:14px;font-weight:600;font-size:18px}
 .scan ol{width:100%;margin:16px 0 0;padding:0;list-style:none}
 .scan li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
@@ -182,11 +216,13 @@ textarea::placeholder{color:#8a6d63}
 .shade{position:fixed;inset:0;z-index:19;background:#22060a94;animation:fade .25s}@keyframes fade{from{opacity:0}}
 
 @media(min-width:760px){
- .top div{min-height:200px}.top img{right:var(--gut);width:300px}.top p{max-width:none;font-size:18px}
+ .top div{min-height:200px}.top img{width:150px}.top p{max-width:none;font-size:18px}.list .season{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,560px);column-gap:26px;padding:32px 30px 34px}.season .tag{float:none;justify-self:start;margin-bottom:16px}.list .season h2{font-size:46px}.season .grid{grid-area:1/2/4/3;grid-template-columns:1fr 1fr;margin:0}
+ #home .hero{min-height:min(100svh,880px);padding-bottom:112px}
+ .follow{padding:38px 22px 40px}
  .grid{gap:30px 22px}.list h2{font-size:34px}
  .bar{left:50%;right:auto;bottom:20px;width:520px;transform:translateX(-50%);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 14px 40px -12px #2f101355}
  #item{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,94vw);height:min(600px,90vh);border-radius:26px;overflow:hidden;display:grid;grid-template:minmax(0,1fr) auto/1fr 1fr}
- #item .body{display:contents}#item .pic{grid-row:1/3;height:100%}.info{overflow-y:auto;padding:30px}#item .foot{padding:16px 24px}
+ #item .body{display:contents}#item .shot{grid-row:1/3;min-height:0}#item .pic{height:100%}.info{overflow-y:auto;padding:30px}#item .foot{padding:16px 24px}
  #cart{left:auto;width:480px;box-shadow:-20px 0 60px #22060a40}
  #item,#cart{animation:fade .2s}
 }
@@ -205,6 +241,11 @@ textarea::placeholder{color:#8a6d63}
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.600"/></symbol>
 <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10.500 11v5.500M13.500 11v5.500"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.500-4.500 7-8 7-11.500a7 7 0 0 0-14 0C5 13 7.500 16.500 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 3h6M9.500 3v3.800L7.300 10.500V20a1 1 0 0 0 1 1h7.400a1 1 0 0 0 1-1v-9.500L14.500 6.800V3M7.300 14c1.600-1.100 3.100 1.100 4.700 0s3.100-1.100 4.700 0"/></symbol>
+<symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 2.800c4.300 3.400 6.300 7 6.300 10.700 0 4.300-2.800 7.700-6.300 7.700s-6.300-3.400-6.300-7.700c0-3.700 2-7.300 6.300-10.700ZM12 8v8.500M9 11.300c-.1 2 .2 3.700.9 5.200M15 11.300c.1 2-.2 3.700-.9 5.200"/></symbol>
+<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21.500V9M12 8.500c-2-1.600-2-4.100 0-6 2 1.900 2 4.400 0 6ZM12 13.300c-3 0-4.700-1.600-4.700-4.500 2.900 0 4.700 1.600 4.700 4.500ZM12 13.300c3 0 4.700-1.600 4.700-4.500-2.900 0-4.700 1.600-4.700 4.500ZM12 18.300c-3 0-4.700-1.600-4.700-4.500 2.900 0 4.700 1.600 4.700 4.500ZM12 18.300c3 0 4.700-1.600 4.700-4.500-2.900 0-4.700 1.600-4.700 4.500Z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.600L9 5.500h6L16.400 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.200" r="3.400"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0C13 7.500 16.500 11 24 12 16.500 13 13 16.500 12 24 11 16.500 7.500 13 0 12 7.500 11 11 7.500 12 0Z"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.500c-5 0-9 3.600-9 8.200 0 2.100.9 4 2.300 5.400L4 20.800l4.300-1.500c1.200.4 2.400.6 3.700.6 5 0 9-3.600 9-8.200s-4-8.200-9-8.200Z"/><path d="M8.200 11.700h.1M12 11.700h.1M15.800 11.700h.1" stroke-width="2.800"/></symbol>
 </g></svg>
@@ -212,19 +253,23 @@ textarea::placeholder{color:#8a6d63}
 <div id="app">
 <main>
  <div id="menu" hidden>
-  <header class="top"><div><h1>Krémilio <span>by Kajal</span></h1><p class="plain">100% eggless bakes, made fresh on order</p><p class="fest">Happy New Year!<br>100% eggless bakes</p><img src="img/cake.webp" alt="" width="1100" height="670"><div class="sky" data-sky="59,24,104 98,16,96|47,72 53,50 68,10 80,88 40,12" aria-hidden="true"></div></div><button type="button" class="where" id="where" data-loc></button></header>
+  <header class="top"><div><h1>Krémilio <span>by Kajal</span></h1><p class="plain">Made fresh on order</p><p class="fest">Happy New Year!</p><a class="insta" href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-camera"/></svg>@kremiliobykajal</a><img src="img/logo.webp" alt="" width="420" height="420"><div class="sky" data-sky="60,20,104 99,12,96|52,76 57,52 66,8 96,90 40,10" aria-hidden="true"></div></div><button type="button" class="where" id="where" data-loc></button></header>
   <nav class="tabs" aria-label="Menu categories"><div id="tabs"></div></nav>
   <div class="list" id="list"></div>
  </div>
  <div id="home" class="home">
   <div class="hero"><img src="img/logo.webp" alt="Krémilio by Kajal, krafted to be cherished" width="420" height="420">
-   <h1 class="plain" aria-label="Plum cake"><span>Plum</span><span>cake</span></h1><p class="fest wish">Happy New Year</p><h1 class="fest">2027</h1><img class="cake" src="img/cake.webp" alt="Whole plum cake topped with nuts and dried fruit" width="1100" height="670">
-   <p>100% eggless, made fresh in Hyderabad</p><a class="big" href="#menu">See the menu</a><div class="sky" data-sky="12,17,150 87,13,118 91,43,86 7,50,92|24,31 78,29 72,6 95,27 4,33 70,52 30,56" aria-hidden="true"></div></div>
+   <h1 class="plain">Krafted to be cherished</h1><p class="fest wish">Happy New Year!</p><h1 class="fest">2027</h1>
+   <dl class="count" id="count" role="timer" aria-label="Time left until 1 January 2027" hidden></dl>
+   <div class="slide" id="slide" role="group" aria-label="Some of our bakes"></div>
+   <a class="big" href="#menu">See the menu</a><div class="sky" data-sky="12,14,150 88,10,118 93,33,86 6,38,92|24,25 79,23 72,5 95,22 4,27 90,46 12,50" aria-hidden="true"></div></div>
+  <a class="follow" href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-camera"/></svg><b>@kremiliobykajal</b><span>See our latest bakes on Instagram</span><i class="big" style="font-style:normal">Follow us</i></a>
   <div class="about">
    <h2>How to order</h2>
    <ol><li><i>1</i>Open an item, choose the size and add it to your cart.</li><li><i>2</i><span id="how2">Tap Place on WhatsApp. It opens with your order typed in.</span></li><li><i>3</i><span id="how3">Press send, and Kajal confirms it with you.</span></li></ol>
    <h2>Good to know</h2>
-   <dl><div><dt>Orders</dt><dd>Pre-order at least a day ahead</dd></div><div><dt>Delivery</dt><dd>Free within 3 km of Kondapur. Further away, it comes by Rapido and you pay the fare.</dd></div><div><dt>Pickup</dt><dd>Kondapur, Hyderabad</dd></div><div><dt>Allergens</dt><dd>All items contain dairy, nuts and gluten</dd></div><div><dt>WhatsApp</dt><dd><a data-ask="Hi Kajal! I have a question.">+91 70939 90902</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener">@kremiliobykajal</a></dd></div></dl>
+   <div id="has"></div>
+   <dl><div><dt>Orders</dt><dd>Pre-order at least a day ahead</dd></div><div><dt>Delivery</dt><dd>Free within 3 km of Kondapur. Further away, it comes by Rapido and you pay the fare.</dd></div><div><dt>Pickup</dt><dd>Kondapur, Hyderabad</dd></div><div><dt>WhatsApp</dt><dd><a data-ask="Hi Kajal! I have a question.">+91 70939 90902</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener">@kremiliobykajal</a></dd></div></dl>
   </div>
  </div>
 </main>
@@ -240,12 +285,13 @@ textarea::placeholder{color:#8a6d63}
 /* ============ Change these to run the shop ============ */
 const SHOP={phone:'917093990902',site:'https://kremilio.in/',place:'Kondapur',lat:17.472,lng:78.346,freeKm:3}; // lat and lng: the kitchen to within about 100 m, for the free delivery check
 const FUDGY=50; // extra per pack of brownies
-const NUTS='All items contain dairy, nuts and gluten.';
-/* Each item: id, name, description, photo, prices (one for each pack). like:1 means the photo is of a similar flavour. */
+const CONTAINS={milk:'Dairy',nut:'Nuts',wheat:'Gluten'}; // allergens in every item, each with its icon
+const EGG={green:'Eggless',yellow:'Contains egg',red:'Non-veg'}; // the mark on each photo
+const PHOTO='Photos are for reference. Every order is made fresh, so yours may look slightly different.';
+const NEWYEAR='2027-01-01T00:00:00+05:30'; // the countdown runs to this moment, in Indian time
+/* Each item: id, name, description, photo, prices (one for each pack). like:1 means the photo is of a similar flavour.
+   An item gets the green mark (eggless) unless you add egg:'yellow' (contains egg) or egg:'red' (non-veg). season:'…' on a group makes it the highlighted one. */
 const MENU=[
-{id:'plum-cake',tab:'Plum cake',name:'Plum cake',note:'600–700 g or 1.0–1.1 kg',packs:['600–700 g','1.0–1.1 kg'],serves:['Serves about 6 to 8','Serves about 12 to 16'],items:[
- {id:'plum-alcohol-free',name:'Alcohol-free Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts.',img:'plum-whole',p:[849,1249]},
- {id:'plum-traditional',name:'Traditional Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts. If you don’t want alcohol, choose the alcohol-free cake.',img:'plum-top',p:[999,1399]}]},
 {id:'brownies',tab:'Brownies',name:'Brownies',note:'Packs of 4, 6 or 9, cakey or fudgy',packs:['Pack of 4','Pack of 6','Pack of 9'],fudgy:1,items:[
  {id:'brownie-chocolate',name:'Chocolate Brownie',about:'The classic, with a crackled top.',img:'brownie-chocolate',p:[459,599,849]},
  {id:'brownie-milk',name:'Milk Chocolate Brownie',about:'The classic, made with milk chocolate.',img:'brownie-milk',like:1,p:[479,619,869]},
@@ -273,13 +319,37 @@ const MENU=[
  {id:'muffin-choco-chip',name:'Choco Chip Muffin',about:'Vanilla crumb with dark choco chips.',img:'muffin-chip',p:[329,599]},
  {id:'muffin-double',name:'Double Chocolate Choco Chip Muffin',about:'Rich cocoa, loaded with choco chips.',img:'muffin-double',p:[349,679]},
  {id:'muffin-walnut',name:'Banana Walnut Muffin',about:'Moist banana with toasted walnuts.',img:'muffin-walnut',p:[349,679]},
- {id:'muffin-crumble',name:'Apple Crumble Muffin',about:'Spiced apple with a golden streusel top.',img:'muffin-crumble',p:[399,749]}]}];
+ {id:'muffin-crumble',name:'Apple Crumble Muffin',about:'Spiced apple with a golden streusel top.',img:'muffin-crumble',p:[399,749]}]},
+{id:'plum-cake',tab:'Plum cake',name:'Plum cake',season:'Seasonal special',note:'600–700 g or 1.0–1.1 kg',packs:['600–700 g','1.0–1.1 kg'],serves:['Serves about 6 to 8','Serves about 12 to 16'],items:[
+ {id:'plum-alcohol-free',name:'Alcohol-free Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts.',img:'plum-whole',p:[849,1249]},
+ {id:'plum-traditional',name:'Traditional Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts. If you don’t want alcohol, choose the alcohol-free cake.',img:'plum-top',p:[999,1399]}]}];
 /* ====================================================== */
 
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rs=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ico=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const wa=t=>`https://wa.me/${SHOP.phone}?text=${encodeURIComponent(t)}`,ask=()=>all('[data-ask]').forEach(a=>{a.href=wa(a.dataset.ask);a.target='_blank';a.rel='noopener'});
+const wa=t=>`https://wa.me/${SHOP.phone}?text=${encodeURIComponent(t)}`,ask=()=>all('[data-ask]').forEach(a=>{if(!phone)return void(a.href='#ask');a.href=wa(a.dataset.ask);a.target='_blank';a.rel='noopener'});
+const mark=(x,k=x.egg||'green')=>`<svg class="egg ${k}" viewBox="0 0 20 20" role="img" aria-label="${EGG[k]}"><rect x="1.500" y="1.500" width="17" height="17" rx="2.500"/>${k==='red'?'<path class="t" d="M10 5l5 9H5Z"/>':'<circle cx="10" cy="10" r="4.600"/>'}</svg>`;
+// the egg mark in words and the allergen icons, for one item or for several
+const has=list=>`<div class="has">${[...new Set(list.map(x=>x.egg||'green'))].map(k=>`<span class="kind">${mark({},k)}${EGG[k]}</span>`).join('')}<div><em>Contains</em>${Object.entries(CONTAINS).map(([i,t])=>`<span>${ico(i)}${t}</span>`).join('')}</div></div>`;
 const ITEMS=Object.create(null);MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,fudgy:c.fudgy&&!x.plain}}));
+
+// ---------- the sliding row on Home: one from each group in turn, only items with a photo of their own ----------
+{const own=MENU.map(c=>c.items.filter(x=>!x.like)),mix=[];for(let i=0;own.some(g=>g[i]);i++)own.forEach(g=>g[i]&&mix.push(g[i]));
+ const el=$('slide'),set=two=>mix.map(x=>`<a href="#item-${x.id}" draggable="false"${two?' tabindex="-1" aria-hidden="true"':''}><i><img src="img/${x.img}-s.webp" alt="" width="420" height="420" draggable="false" decoding="async">${mark(x)}</i><b>${x.name}</b></a>`).join('');
+ el.innerHTML=`<div>${set()}${set(1)}</div>`;const row=el.firstChild,D=mix.length*5400,move=row.animate?.([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:D,iterations:Infinity});
+ if(move){const at=t=>move.currentTime=((t%D)+D)%D,on=()=>calm?move.pause():move.play(),px=()=>D/(row.offsetWidth/2);let g=null,moved=false,coast=0;on();
+  el.addEventListener('pointerdown',e=>{cancelAnimationFrame(coast);move.pause();moved=false;g={x:e.clientX,t:move.currentTime,lx:e.clientX,lt:e.timeStamp,v:0}});
+  el.addEventListener('pointermove',e=>{if(!g)return;const d=e.clientX-g.x;if(!moved&&Math.abs(d)<6)return;if(!moved){moved=true;try{el.setPointerCapture(e.pointerId)}catch{}}at(g.t-d*px());const dt=e.timeStamp-g.lt;if(dt>0){g.v=.6*g.v+.4*(e.clientX-g.lx)/dt;g.lx=e.clientX;g.lt=e.timeStamp}});
+  const end=e=>{if(!g)return;let v=e.timeStamp-g.lt<80?g.v:0,last=performance.now();g=null;const go=n=>{at(move.currentTime-v*(n-last)*px());v*=.94**((n-last)/16);last=n;Math.abs(v)>.04?coast=requestAnimationFrame(go):on()};moved&&Math.abs(v)>.04?coast=requestAnimationFrame(go):on()};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  el.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&move.pause());el.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&!g&&on());
+  el.addEventListener('focusin',e=>{const a=e.target.closest('a');if(!a?.matches(':focus-visible'))return;move.pause();el.scrollLeft=0;at((a.offsetLeft-(el.offsetWidth-a.offsetWidth)/2)*px())});el.addEventListener('focusout',()=>{el.scrollLeft=0;g||on()})}}
+
+// ---------- countdown to the New Year ----------
+if(document.documentElement.classList.contains('ny')){const el=$('count'),end=Date.parse(NEWYEAR);let t;const tick=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){el.hidden=true;clearInterval(t);return}
+  const v=[s/86400,s/3600%24,s/60%60,s%60].map(Math.floor);if(!el.children.length){el.innerHTML=v.map((_,i)=>`<div><dt></dt><dd></dd></div>`).join('');el.hidden=false}
+  v.forEach((n,i)=>{const [w,b]=el.children[i].children,x=i?String(n).padStart(2,'0'):n;if(b.textContent!==String(x))b.textContent=x;w.textContent=['day','hour','minute','second'][i]+(n===1?'':'s')})};t=setInterval(tick,1000);tick()}
 
 // ---------- New Year fireworks: "x,y,size" for each burst, then "x,y" for each star, in % of the space ----------
 if(document.documentElement.classList.contains('ny'))all('[data-sky]').forEach(el=>{const [b,s]=el.dataset.sky.split('|').map(t=>t.split(' ').map(q=>q.split(',').map(Number))),star='M0-6C.5-2 2-.5 6 0 2 .5 .5 2 0 6-.5 2-2 .5-6 0-2-.5-.5-2 0-6Z';
@@ -315,11 +385,13 @@ function drawCode(el,text){return qrMaker().then(make=>{const q=make(0,text.leng
  el.innerHTML=`<svg viewBox="0 0 ${n+2*b} ${n+2*b}" role="img" aria-label="Code to scan with your phone"><path d="${d}"/></svg>`}).catch(()=>{el.innerHTML='<p>The code couldn’t load. Use one of the options below.</p>'})}
 
 // ---------- menu ----------
-$('tabs').innerHTML=`<a href="#menu">All</a>`+MENU.map(c=>`<a href="#${c.id}">${c.tab}</a>`).join('');
-const card=x=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/bg-${x.id}.svg)"><b>${x.name}</b><span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
+const star='<svg class="star" aria-hidden="true"><use href="#i-star"/></svg>';
+$('tabs').innerHTML=`<a href="#menu">All</a>`+MENU.map(c=>`<a href="#${c.id}">${c.season?star:''}${c.tab}</a>`).join('');
+$('has').innerHTML=has(Object.values(ITEMS));
+const card=x=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<b>${x.name}</b><span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
 function menu(tab){
- $('list').innerHTML=MENU.filter(c=>!tab||c.id===tab).map(c=>`<section><h2>${c.name}</h2><p>${c.note}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('')
- +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">${NUTS}</p>`;
+ $('list').innerHTML=has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}<h2>${c.name}</h2><p>${c.note}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('')
+ +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">*${PHOTO}</p>`;
  all('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+(tab||'menu');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const s=a.parentElement;s.scrollTo({left:a.offsetLeft-s.offsetWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}});marks();ask()}
 const marks=()=>all('.view').forEach(b=>{const n=lines().filter(l=>l.x.id===b.dataset.view).reduce((a,l)=>a+l.n,0);b.hidden=!n;b.textContent=`${n} in cart`});
 function bar(){const n=count(),g=$('go');g.classList.toggle('on',n>0);g.innerHTML=n?`<span><small>${n} item${n>1?'s':''}</small><b>${rs(total())}</b></span><em>Order now</em>`:ico('bag')+'Cart is empty';if(n){g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}}
@@ -328,11 +400,11 @@ let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.
 // ---------- one item ----------
 let sel;
 function item(id){const x=ITEMS[id];sel={x,p:0,f:false,n:1};
- $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/bg-${x.id}.svg)">
- <div class="info"><h2 id="i-name">${x.name}</h2><p>${x.about}</p>${x.like?'<p class="note">The photo shows a similar flavour.</p>':''}
+ $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<span class="ref">*${x.like?'Photo of a similar flavour':'Photo for reference'}</span></div>
+ <div class="info"><h2 id="i-name">${x.name}</h2><p>${x.about}</p>${has([x])}
  ${x.p.length>1?`<fieldset><legend>${x.cat.id==='brownies'||x.cat.id==='muffins'?'Pack':'Size'}</legend>${x.p.map((p,i)=>`<label class="pick"><input type="radio" name="p" id="p${i}" value="${i}"${i?'':' checked'}><span>${x.packs[i]}${x.cat.serves?`<small>${x.cat.serves[i]}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`:`<p>${x.packs[0]}</p>`}
  ${x.fudgy?`<fieldset><legend>Texture</legend><label class="pick"><input type="radio" name="f" id="f0" value="" checked><span>Cakey</span></label><label class="pick"><input type="radio" name="f" id="f1" value="1"><span>Fudgy</span><b>+ ${rs(FUDGY)}</b></label></fieldset>`:''}
- <p class="note" style="margin-top:22px">100% eggless. ${NUTS}</p></div></div>
+ <p class="note" style="margin-top:22px">*${x.like?'The photo shows a similar flavour. ':''}${PHOTO}</p></div></div>
  <div class="foot"><div class="step"><button type="button" data-n="-1" aria-label="One less">${ico('minus')}</button><output id="i-n">1</output><button type="button" data-n="1" aria-label="One more">${ico('plus')}</button></div><button type="button" class="big" id="i-add"></button></div>`;price()}
 const price=()=>{$('i-n').textContent=sel.n;$('i-add').innerHTML=`Add to cart <span>${rs((sel.x.p[sel.p]+(sel.f?FUDGY:0))*sel.n)}</span>`};
 $('item').addEventListener('change',e=>{if(e.target.name==='p')sel.p=+e.target.value;if(e.target.name==='f')sel.f=!!e.target.value;price()});
@@ -378,14 +450,14 @@ function message(){
 const head=`<div class="head"><button type="button" class="back" data-back aria-label="Back">${ico('back')}</button><h2 id="c-name">Your order</h2></div>`;
 function cart(){
  const c=$('cart'),L=lines(),y=c.querySelector('.body')?.scrollTop||0;
- if(!L.length){c.innerHTML=head+`<div class="body"><div class="none"><img src="img/cake.webp" alt=""><h3>Your cart is empty</h3><p>Add something sweet and it will show up here.</p><a class="big" href="#menu">See the menu</a></div></div>`;return}
- c.innerHTML=head+`<div class="body"><div>${arrived?`<p class="moved">${ico('tick')}Your order is here. Check it, then place it on WhatsApp.</p>`:''}${L.map(l=>`<div class="line" data-k="${l.key}"><img src="img/${l.x.img}-s.webp" alt=""><b>${l.x.name}</b><b>${rs(l.price*l.n)}</b><small>${l.opt}</small><div><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'} ${l.x.name}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more ${l.x.name}">${ico('plus')}</button></span><button type="button" class="rm" data-rm>Remove</button></div></div>`).join('')}
+ if(!L.length){c.innerHTML=head+`<div class="body"><div class="none"><img src="img/brownie-biscoff-s.webp" alt=""><h3>Your cart is empty</h3><p>Add something sweet and it will show up here.</p><a class="big" href="#menu">See the menu</a></div></div>`;return}
+ c.innerHTML=head+`<div class="body"><div>${arrived?`<p class="moved">${ico('tick')}Your order is here. Check it, then place it on WhatsApp.</p>`:''}${L.map(l=>`<div class="line" data-k="${l.key}"><img src="img/${l.x.img}-s.webp" alt=""><b>${l.x.name}${mark(l.x)}</b><b>${rs(l.price*l.n)}</b><small>${l.opt}</small><div><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'} ${l.x.name}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more ${l.x.name}">${ico('plus')}</button></span><button type="button" class="rm" data-rm>Remove</button></div></div>`).join('')}
  <a class="link" href="#menu">Add more items</a>
  <div class="blk"><h3>How do you want it?</h3><div class="seg"><button type="button" data-how="delivery" aria-pressed="${st.how==='delivery'}">Delivery</button><button type="button" data-how="pickup" aria-pressed="${st.how==='pickup'}">Pickup</button></div>
  ${st.how==='pickup'?`<div class="loc"><b>Pick up from ${SHOP.place}</b><p>Kajal can share the exact address on WhatsApp.</p></div>`:place()+`<textarea id="addr" rows="1" maxlength="300" aria-label="Delivery address" placeholder="Address: flat, building, area" autocomplete="street-address">${esc(st.addr)}</textarea>`}</div>
  <div class="blk"><h3>Which day?</h3><div class="days">${days().map(d=>`<button type="button" data-day="${iso(d)}" aria-pressed="${iso(d)===iso(day())}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`).join('')}</div></div>
  <div class="blk"><h3>Anything Kajal should know?</h3><textarea id="note" rows="1" maxlength="300" aria-label="Note for Kajal" placeholder="Add a note (optional)">${esc(st.note)}</textarea></div>
- <div class="blk"><h3>Bill</h3><dl class="bill"><div><dt>${count()} item${count()>1?'s':''}</dt><dd>${rs(total())}</dd></div><div><dt>Delivery</dt><dd id="fee">${fee()}</dd></div><div class="sum"><dt>Total</dt><dd>${rs(total())}</dd></div></dl><p class="safe">100% eggless. ${NUTS}</p></div></div></div>
+ <div class="blk"><h3>Bill</h3><dl class="bill"><div><dt>${count()} item${count()>1?'s':''}*</dt><dd>${rs(total())}</dd></div><div><dt>Delivery</dt><dd id="fee">${fee()}</dd></div><div class="sum"><dt>Total</dt><dd>${rs(total())}</dd></div></dl><p class="safe">*${PHOTO}</p></div><div class="blk">${has(L.map(l=>l.x))}</div></div></div>
  <div class="foot">${phone?`<a class="big wa" id="placeit" target="_blank" rel="noopener">${ico('chat')}Place on WhatsApp, ${rs(total())}</a><p>Opens WhatsApp with your order typed in</p>`:`<a class="big" href="#scan">Place order, ${rs(total())}</a><p>Next, scan a code to finish on your phone</p>`}</div>`;
  c.querySelector('.body').scrollTop=y;link();const on=c.querySelector('.days [aria-pressed=true]');if(on.offsetLeft>240)on.parentElement.scrollLeft=on.offsetLeft-120}
 // some browsers refuse the modern way to copy, so there is an older one behind it
@@ -395,7 +467,12 @@ function scan(){const n=count(),long=pack(true).length>1000,text=pack(!long);
  <ol><li><i>1</i>Open the camera on your phone.</li><li><i>2</i>Point it at the code and tap the link.</li><li><i>3</i>Your cart opens there. Tap Place on WhatsApp.</li></ol>${long?`<p class="safe">Please type your ${[st.how==='delivery'&&st.addr.trim()&&'address',st.note.trim()&&'note'].filter(Boolean).join(' and ')} again on your phone.</p>`:''}
  <button type="button" class="link" data-new>Order placed? Start a new one</button></div></div>
  <div class="foot"><a class="big ghost" id="placeit" target="_blank" rel="noopener">${ico('chat')}Use WhatsApp on this device</a><div class="also"><button type="button" class="link" data-copy>Copy order</button><a class="link" href="tel:+${SHOP.phone}">Call +91 70939 90902</a></div></div>`;link();drawCode($('code'),text)}
-function sent(){$('cart').innerHTML=`<div class="body"><div class="none"><span class="tick">${ico('chat')}</span><h3 id="c-name">Now press send in WhatsApp</h3><p>Your order is typed in and ready. It reaches Kajal once you send it, and she’ll confirm it there.</p><a class="big wa" href="${esc(wa(message()))}" target="_blank" rel="noopener">${ico('chat')}Open WhatsApp again</a><a class="link" href="#cart">Change my order</a><button type="button" class="link" data-new>I’ve sent it. Start a new order</button></div></div>`}
+// a question for Kajal from a laptop or tablet: the code opens WhatsApp on the phone, with the message typed in
+let asking='Hi Kajal! I have a question.';addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)asking=a.dataset.ask},true);
+function askPage(){$('cart').innerHTML=head.replace('Your order','Ask Kajal on WhatsApp')+`<div class="body"><div class="scan"><div class="code" id="code"></div><p class="say">${esc(asking)}</p>
+ <ol><li><i>1</i>Open the camera on your phone.</li><li><i>2</i>Point it at the code and tap the link.</li><li><i>3</i>WhatsApp opens with this message. Press send.</li></ol></div></div>
+ <div class="foot"><a class="big ghost" href="${esc(wa(asking))}" target="_blank" rel="noopener">${ico('chat')}Use WhatsApp on this device</a><div class="also"><a class="link" href="tel:+${SHOP.phone}">Call +91 70939 90902</a></div></div>`;drawCode($('code'),wa(asking))}
+function sent(){$('cart').innerHTML=`<div class="body"><div class="none"><span class="tick">${ico('chat')}</span><h3 id="c-name">Now press send in WhatsApp</h3><p>Your order is typed in and ready. It reaches Kajal once you send it, and she’ll confirm it there.</p><a class="big wa" href="${esc(wa(message()))}" target="_blank" rel="noopener">${ico('chat')}Open WhatsApp again</a><a class="link" href="#cart">Change my order</a><button type="button" class="link" data-new>I’ve sent it. Start a new order</button><a class="link" href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener">${ico('camera')}Follow @kremiliobykajal</a></div></div>`}
 $('cart').addEventListener('input',e=>{if(e.target.id==='addr')st.addr=e.target.value;if(e.target.id==='note')st.note=e.target.value;save();link()});
 $('cart').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,k=b.closest('.line')?.dataset.k;let hit=true;
  if(d.d)put(k,+d.d);else if('rm'in d)put(k,-99);else if(d.how)st.how=d.how;else if('unloc'in d)st.loc=null,st.near=null,where();else if(d.day)st.day=d.day;
@@ -409,13 +486,13 @@ const go=h=>{if(location.hash==='#'+h)return route();location.hash=h},back=()=>{
 addEventListener('click',e=>{if(e.target.closest('[data-back]')||e.target===$('shade'))back()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shade').hidden)back()});
 function route(){
  if(location.hash.startsWith('#order=')){const ok=unpack(location.hash.slice(1));history.replaceState(null,'',ok?'#cart':'#menu');bar();where()}
- let h=location.hash.slice(1)||'home';let id=h.startsWith('item-')&&h.slice(5);if(!(id?ITEMS[id]:['menu','home','cart','scan','sent'].includes(h)||MENU.some(c=>c.id===h))){h='home';id=false}if((h==='sent'||h==='scan')&&!count())h='cart';
+ let h=location.hash.slice(1)||'home';let id=h.startsWith('item-')&&h.slice(5);if(!(id?ITEMS[id]:['menu','home','cart','scan','sent','ask'].includes(h)||MENU.some(c=>c.id===h))){h='home';id=false}if((h==='sent'||h==='scan')&&!count())h='cart';
  if(now!==null&&h!==now){if(trail[trail.length-1]===h)trail.pop();else trail.push(now)}
- const was=now;now=h;const order=['cart','scan','sent'].includes(h),over=id||order,wasItem=was?.startsWith('item-')&&was.slice(5),pic=i=>i&&document.querySelector(`[data-pic="${i}"]`);
+ const was=now;now=h;const order=['cart','scan','sent','ask'].includes(h),over=id||order,wasItem=was?.startsWith('item-')&&was.slice(5),pic=i=>i&&document.querySelector(`[data-pic="${i}"]`);
  const draw=()=>{
   if(!over&&(h!==base||was===null)){const top=base==='home';base=h;$('home').hidden=h!=='home';$('menu').hidden=h==='home';if(h!=='home'){const y=$('menu').querySelector('.top').offsetHeight;menu(h==='menu'?'':h);if(top)scrollTo(0,0);else if(was!==null&&scrollY>y)scrollTo(0,y)}else scrollTo(0,0)}
   if(was===null&&over){menu('');$('home').hidden=true;$('menu').hidden=false} // opened from a link to one item or the cart
-  if(id)item(id);if(h==='cart')cart();if(h==='scan')scan();if(h==='sent')sent();$('item').hidden=!id;$('cart').hidden=!order;$('shade').hidden=!over;$('app').inert=over;document.documentElement.classList.toggle('lock',!!over);
+  if(id)item(id);if(h==='cart')cart();if(h==='scan')scan();if(h==='sent')sent();if(h==='ask')askPage();$('item').hidden=!id;$('cart').hidden=!order;$('shade').hidden=!over;$('app').inert=over;document.documentElement.classList.toggle('lock',!!over);
   for(const [e,on] of [['n-home',base==='home'],['n-menu',base!=='home']])on?$(e).setAttribute('aria-current','page'):$(e).removeAttribute('aria-current');
   all('[data-pic]').forEach(i=>i.style.viewTransitionName='');if(wasItem&&!over){const p=pic(wasItem);if(p)p.style.viewTransitionName='pic'}
  };
