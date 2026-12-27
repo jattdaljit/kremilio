@@ -209,7 +209,8 @@ textarea::placeholder{color:#8a6d63}
 .ghost{background:none!important;color:var(--v)!important;box-shadow:inset 0 0 0 1.500px var(--v)}.big.ghost{min-height:50px;font-size:17px}.ghost svg{width:21px;height:21px}
 @media(max-height:820px){.scan{padding-top:14px!important}.scan li{padding:8px 0}.scan ol{margin-top:12px}}
 .also{display:flex;flex-wrap:wrap;justify-content:center;column-gap:26px}.also .link{min-height:44px}
-.moved{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:#fcf1da;box-shadow:inset 0 0 0 1px #dcbd80;line-height:1.35}.moved svg{width:22px;height:22px;color:var(--v)}
+.moved{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:#fcf1da;box-shadow:inset 0 0 0 1px #dcbd80;line-height:1.35}.moved svg{flex:none;width:22px;height:22px;color:var(--v)}
+.foot .moved{align-items:flex-start;margin:0 0 5px;padding:12px 14px;font-size:15px}.foot .moved b{display:block;font-weight:600}.foot .moved[hidden]{display:none}
 .tick{width:84px;height:84px;border-radius:50%;background:#e3f8ea;color:#12813c;display:grid;place-items:center}.tick svg{width:40px;height:40px}
 .toast{position:fixed;z-index:30;left:50%;bottom:96px;transform:translate(-50%,24px);background:var(--ink);color:var(--cream);border-radius:99px;padding:12px 20px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s var(--out)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -245,6 +246,7 @@ textarea::placeholder{color:#8a6d63}
 <symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 2.800c4.300 3.400 6.300 7 6.300 10.700 0 4.300-2.800 7.700-6.300 7.700s-6.300-3.400-6.300-7.700c0-3.700 2-7.300 6.300-10.700ZM12 8v8.500M9 11.300c-.1 2 .2 3.700.9 5.200M15 11.300c.1 2-.2 3.700-.9 5.200"/></symbol>
 <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21.500V9M12 8.500c-2-1.600-2-4.100 0-6 2 1.900 2 4.400 0 6ZM12 13.300c-3 0-4.700-1.600-4.700-4.500 2.900 0 4.700 1.600 4.700 4.500ZM12 13.300c3 0 4.700-1.600 4.700-4.500-2.900 0-4.700 1.600-4.700 4.500ZM12 18.300c-3 0-4.700-1.600-4.700-4.500 2.900 0 4.700 1.600 4.700 4.500ZM12 18.300c3 0 4.700-1.600 4.700-4.500-2.900 0-4.700 1.600-4.700 4.500Z"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.600L9 5.500h6L16.400 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.200" r="3.400"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.200V12l3.200 2"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0C13 7.500 16.500 11 24 12 16.500 13 13 16.500 12 24 11 16.500 7.500 13 0 12 7.500 11 11 7.500 12 0Z"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.500c-5 0-9 3.600-9 8.200 0 2.100.9 4 2.300 5.400L4 20.800l4.300-1.500c1.200.4 2.400.6 3.700.6 5 0 9-3.600 9-8.200s-4-8.200-9-8.200Z"/><path d="M8.200 11.700h.1M12 11.700h.1M15.800 11.700h.1" stroke-width="2.800"/></symbol>
@@ -286,6 +288,7 @@ textarea::placeholder{color:#8a6d63}
 const SHOP={phone:'917093990902',site:'https://kremilio.in/',place:'Kondapur',lat:17.472,lng:78.346,freeKm:3}; // lat and lng: the kitchen to within about 100 m, for the free delivery check
 const FUDGY=50; // extra per pack of brownies
 const CONTAINS={milk:'Dairy',nut:'Nuts',wheat:'Gluten'}; // allergens in every item, each with its icon
+const LATE=22; // from this hour, Indian time, an order for tomorrow shows the 'time is confirmed on WhatsApp' card
 const EGG={green:'Eggless',yellow:'Contains egg',red:'Non-veg'}; // the mark on each photo
 const PHOTO='Photos are for reference. Every order is made fresh, so yours may look slightly different.';
 const NEWYEAR='2027-01-01T00:00:00+05:30'; // the countdown runs to this moment, in Indian time
@@ -364,7 +367,7 @@ const read=k=>{const [id,p,f]=k.split('|'),x=ITEMS[id];return x&&x.p[p]!==undefi
 const lines=()=>Object.keys(st.cart).map(read).filter(Boolean),count=()=>lines().reduce((a,l)=>a+l.n,0),total=()=>lines().reduce((a,l)=>a+l.n*l.price,0);
 const put=(k,d)=>{const n=Math.min(50,(st.cart[k]||0)+d);if(n>0)st.cart[k]=n;else delete st.cart[k];save();navigator.vibrate?.(8);bar();marks()};
 // days, counted in Indian time
-const today=()=>{const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const ist=()=>new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),today=()=>{const d=ist();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),days=()=>[1,2,3,4,5,6,7].map(i=>{const t=today();return new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)}),day=()=>days().find(d=>iso(d)===st.day)||days()[0];
 
 // ---------- which device this is: phones go straight to WhatsApp, laptops and tablets show a code to scan ----------
@@ -448,7 +451,10 @@ function message(){
  if(st.note.trim())o.push(block('Note',st.note.trim()));
  return o.join('\n\n')}
 const head=`<div class="head"><button type="button" class="back" data-back aria-label="Back">${ico('back')}</button><h2 id="c-name">Your order</h2></div>`;
-function cart(){
+// ordering for tomorrow from 10 pm: a card above the button. It also appears if the clock passes 10 while the cart is open
+let shown;const late=()=>{const el=$('late');if(el)el.hidden=!(ist().getHours()>=LATE&&iso(day())===iso(days()[0]))};
+const clock=()=>{if(!$('late'))return;if(shown!==iso(today())&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))cart();else late()};setInterval(clock,2e4);document.addEventListener('visibilitychange',()=>document.hidden||clock());
+function cart(){shown=iso(today());
  const c=$('cart'),L=lines(),y=c.querySelector('.body')?.scrollTop||0;
  if(!L.length){c.innerHTML=head+`<div class="body"><div class="none"><img src="img/brownie-biscoff-s.webp" alt=""><h3>Your cart is empty</h3><p>Add something sweet and it will show up here.</p><a class="big" href="#menu">See the menu</a></div></div>`;return}
  c.innerHTML=head+`<div class="body"><div>${arrived?`<p class="moved">${ico('tick')}Your order is here. Check it, then place it on WhatsApp.</p>`:''}${L.map(l=>`<div class="line" data-k="${l.key}"><img src="img/${l.x.img}-s.webp" alt=""><b>${l.x.name}${mark(l.x)}</b><b>${rs(l.price*l.n)}</b><small>${l.opt}</small><div><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'} ${l.x.name}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more ${l.x.name}">${ico('plus')}</button></span><button type="button" class="rm" data-rm>Remove</button></div></div>`).join('')}
@@ -458,8 +464,8 @@ function cart(){
  <div class="blk"><h3>Which day?</h3><div class="days">${days().map(d=>`<button type="button" data-day="${iso(d)}" aria-pressed="${iso(d)===iso(day())}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`).join('')}</div></div>
  <div class="blk"><h3>Anything Kajal should know?</h3><textarea id="note" rows="1" maxlength="300" aria-label="Note for Kajal" placeholder="Add a note (optional)">${esc(st.note)}</textarea></div>
  <div class="blk"><h3>Bill</h3><dl class="bill"><div><dt>${count()} item${count()>1?'s':''}*</dt><dd>${rs(total())}</dd></div><div><dt>Delivery</dt><dd id="fee">${fee()}</dd></div><div class="sum"><dt>Total</dt><dd>${rs(total())}</dd></div></dl><p class="safe">*${PHOTO}</p></div><div class="blk">${has(L.map(l=>l.x))}</div></div></div>
- <div class="foot">${phone?`<a class="big wa" id="placeit" target="_blank" rel="noopener">${ico('chat')}Place on WhatsApp, ${rs(total())}</a><p>Opens WhatsApp with your order typed in</p>`:`<a class="big" href="#scan">Place order, ${rs(total())}</a><p>Next, scan a code to finish on your phone</p>`}</div>`;
- c.querySelector('.body').scrollTop=y;link();const on=c.querySelector('.days [aria-pressed=true]');if(on.offsetLeft>240)on.parentElement.scrollLeft=on.offsetLeft-120}
+ <div class="foot"><div class="moved" id="late" role="status" hidden>${ico('clock')}<span><b>Kajal will confirm the time on WhatsApp</b>It’s past 10 pm, so tomorrow’s order won’t ${st.how==='pickup'?'be ready':'arrive'} early in the morning.</span></div>${phone?`<a class="big wa" id="placeit" target="_blank" rel="noopener">${ico('chat')}Place on WhatsApp, ${rs(total())}</a><p>Opens WhatsApp with your order typed in</p>`:`<a class="big" href="#scan">Place order, ${rs(total())}</a><p>Next, scan a code to finish on your phone</p>`}</div>`;
+ c.querySelector('.body').scrollTop=y;late();link();const on=c.querySelector('.days [aria-pressed=true]');if(on.offsetLeft>240)on.parentElement.scrollLeft=on.offsetLeft-120}
 // some browsers refuse the modern way to copy, so there is an older one behind it
 async function copy(text){let ok=true;try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';$('cart').append(t);t.select();ok=document.execCommand('copy');t.remove()}toast(ok?'Order copied':'Couldn’t copy the order')}
 function scan(){const n=count(),long=pack(true).length>1000,text=pack(!long);
