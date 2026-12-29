@@ -1,6 +1,8 @@
 // What Krémilio sells, and how it is drawn. The pages for Google are written from this same list: after a change here, run "node build/build.mjs".
 const KR=(()=>{
 /* ============ Change these to run the shop ============ */
+// the map: pictures from OpenStreetMap, search from Photon. Both are free, need no key and can be swapped here
+const MAP={tiles:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',find:'https://photon.komoot.io/',start:[17.464,78.364],box:[78,17.1,78.9,17.8]};
 const SHOP={phone:'917093990902',site:'https://kremilio.in/',place:'Kondapur',lat:17.472,lng:78.346,freeKm:3}; // lat and lng: the kitchen to within about 100 m, for the free delivery check
 const FUDGY=50; // extra per pack of brownies
 const CONTAINS={milk:'Dairy',nut:'Nuts',wheat:'Gluten'}; // allergens in every item, each with its icon
@@ -77,7 +79,7 @@ const card=(x,solo)=>`<div class="card"><a href="${to('item-'+x.id)}" data-h="it
 const listHTML=tab=>has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}${tab?`<h1>${c.name}</h1>`:`<h2>${c.name}</h2>`}<p>${c.note}</p><div class="grid${c.items[1]?'':' solo'}">${c.items.map(x=>card(ITEMS[x.id],!c.items[1])).join('')}</div></section>`).join('')
  +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">*${PHOTO}</p>`;
 const itemHTML=(x,from=0)=>`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="${pics()}${photo(x,from)}.webp" width="900" height="900" fetchpriority="high" alt="${x.name}: ${altOf(x,from)}" style="--art:url(${pics()}bg-${x.id}.svg)">${mark(x)}<span class="ref">*${['Photo for reference','Photo of a similar flavour','Sample picture'][x.like||0]}</span></div>
- <div class="info"><h1 id="i-name">${x.name}</h1><p>${x.about}</p><div class="mine" id="i-mine" hidden></div>${has([x])}
+ <div class="info"><h1 id="i-name">${x.name}</h1><p>${x.about}</p>${has([x])}
  ${x.p.length>1?`<fieldset><legend>${x.cat.id==='brownies'||x.cat.id==='muffins'?'Pack':'Size'}</legend>${x.p.map((p,i)=>`<label class="pick"><input type="radio" name="p" id="p${i}" value="${i}"${i===from?' checked':''}><span>${x.packs[i]}${x.cat.serves?`<small>${x.cat.serves[i]}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`:`<p>${x.packs[0]}</p>`}
  ${x.fudgy?`<fieldset><legend>Texture</legend><label class="pick"><input type="radio" name="f" id="f0" value="" checked><span>Cakey</span></label><label class="pick"><input type="radio" name="f" id="f1" value="1"><span>Fudgy</span><b>+ ${rs(FUDGY)}</b></label></fieldset>`:''}
  <p class="note" style="margin-top:22px">*${x.like===2?PHOTO.replace(/^[^.]+\./,'This is a sample picture.'):(x.like?'The photo shows a similar flavour. ':'')+PHOTO}</p></div></div>
@@ -86,5 +88,5 @@ const tabsHTML=()=>`<a href="${to('menu')}" data-h="menu">All</a>`+MENU.map(c=>`
 // the sliding row on Home: one from each group in turn, only items with a photo of their own
 const slides=(()=>{const own=MENU.map(c=>c.items.filter(x=>!x.like)),mix=[];for(let i=0;own.some(g=>g[i]);i++)own.forEach(g=>g[i]&&mix.push(ITEMS[g[i].id]));return mix})();
 const slideHTML=()=>{const set=again=>slides.map(x=>`<a href="${to('item-'+x.id)}" data-h="item-${x.id}" draggable="false"${again?' tabindex="-1" aria-hidden="true"':''}><i><img${x.sets?' class="one"':''} src="${pics()}${photo(x)}-s.webp" alt="${again?'':altOf(x)}" width="420" height="420" draggable="false" decoding="async">${two(x,'draggable="false" decoding="async"')}${mark(x)}</i><b>${x.name}</b></a>`).join('');return `<div>${set()}${set(1)}</div>`};
-return {SHOP,FUDGY,LATE,EGG,CONTAINS,PHOTO,NEWYEAR,MENU,ITEMS,NAME,AT,BY,SITE,rs,esc,ico,mark,has,star,photo,altOf,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML};
+return {SHOP,MAP,FUDGY,LATE,EGG,CONTAINS,PHOTO,NEWYEAR,MENU,ITEMS,NAME,AT,BY,SITE,rs,esc,ico,mark,has,star,photo,altOf,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML};
 })();
