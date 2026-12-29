@@ -24,11 +24,12 @@ const about=h=>{const x=ITEMS[h.slice(5)];if(SAY[h])return SAY[h](x);if(h.starts
 const shopNode={'@type':'Bakery','@id':U+'#bakery',name:NAME,alternateName:['Krémilio','Kremilio','Kremilio by Kajal'],url:U,logo:U+'img/icon.png',image:[U+'share/home.jpg'],description:ABOUT.home,telephone:'+'+SHOP.phone,priceRange:`${rs(low)} to ${rs(high)}`,currenciesAccepted:'INR',servesCuisine:'Eggless bakes and desserts',hasMenu:abs('menu'),
  address:{'@type':'PostalAddress',addressLocality:`${SHOP.place}, Hyderabad`,addressRegion:'Telangana',addressCountry:'IN'},areaServed:{'@type':'City',name:'Hyderabad'},sameAs:['https://www.instagram.com/kremiliobykajal/']};
 const trail=(...p)=>({'@type':'BreadcrumbList',itemListElement:p.map(([name,h],i)=>({'@type':'ListItem',position:i+1,name,item:abs(h)}))});
-const product=x=>{const h='item-'+x.id,url=abs(h),image=[`${U}share/${x.at}-square.jpg`,`${U}share/${x.at}.jpg`],brand={'@type':'Brand',name:NAME},seller={'@type':'Bakery','@id':U+'#bakery',name:NAME,url:U,telephone:'+'+SHOP.phone};
+const imageOf=(x,i=0)=>x.sets&&i?[`${U}share/${x.at}-${x.sets[i]}-square.jpg`]:[`${U}share/${x.at}-square.jpg`,`${U}share/${x.at}.jpg`];
+const product=x=>{const h='item-'+x.id,url=abs(h),image=imageOf(x),brand={'@type':'Brand',name:NAME},seller={'@type':'Bakery','@id':U+'#bakery',name:NAME,url:U,telephone:'+'+SHOP.phone};
  const extra=[...(x.egg?[]:[{'@type':'PropertyValue',name:'Eggless',value:'Yes'}]),{'@type':'PropertyValue',name:'Contains',value:list(Object.values(CONTAINS))}];
  const one=(i,more)=>({'@type':'Product',...more,sku:`${x.id}-${i+1}`,size:x.packs[i],offers:{'@type':'Offer',url:x.p[1]?`${url}?size=${sizeAt(x,i)}`:url,priceCurrency:'INR',price:String(x.p[i]),availability:'https://schema.org/InStock',itemCondition:'https://schema.org/NewCondition',seller}});
  const main={'@id':url+'#product',name:x.name,description:x.about,url,image,brand,category:x.cat.name,additionalProperty:extra};
- return x.p[1]?{'@type':'ProductGroup',...main,productGroupID:x.id,variesBy:['https://schema.org/size'],hasVariant:x.p.map((_,i)=>one(i,{name:`${x.name}, ${x.packs[i]}`,description:x.about,image}))}:one(0,main)};
+ return x.p[1]?{'@type':'ProductGroup',...main,productGroupID:x.id,variesBy:['https://schema.org/size'],hasVariant:x.p.map((_,i)=>one(i,{name:`${x.name}, ${x.packs[i]}`,description:x.about,image:imageOf(x,i)}))}:one(0,main)};
 const rows=items=>({'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,url:abs('item-'+x.id)}))});
 const facts=h=>{if(h==='home')return[{'@type':'WebSite','@id':U+'#website',url:U,name:NAME,alternateName:['Krémilio','Kremilio'],inLanguage:'en-IN',publisher:{'@id':U+'#bakery'}},shopNode];if(h==='menu')return[shopNode,trail(['Home','home'],['Menu','menu']),rows(Object.values(ITEMS))];
  const x=ITEMS[h.slice(5)];if(h.startsWith('item-'))return[product(x),x.cat.items[1]?trail(['Home','home'],[x.cat.name,x.cat.id],[x.name,h]):trail(['Home','home'],['Menu','menu'],[x.name,h])];const c=MENU.find(c=>c.id===h);return[trail(['Home','home'],[c.name,h]),rows(c.items)]};
@@ -53,7 +54,7 @@ ${h==='home'?read(f('build/preview-card.html'),'utf8').trim()+'\n':''}<meta name
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(real(h))}">
-<meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item?item.alt:'Krémilio by Kajal, eggless bakery in Kondapur, Hyderabad')}">
+<meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item?KR.altOf(item):'Krémilio by Kajal, eggless bakery in Kondapur, Hyderabad')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${R}img/icon.png"><link rel="apple-touch-icon" href="${R}img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

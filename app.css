@@ -67,8 +67,13 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .slide:active{cursor:grabbing}
 .slide>div{display:flex;width:max-content;will-change:transform}
 .slide a{--h:clamp(118px,27svh,244px);flex:none;width:calc(var(--h)*.86);margin-right:16px;text-decoration:none;text-align:center;-webkit-user-drag:none;-webkit-touch-callout:none}
-.slide i{display:flex;align-items:flex-end;position:relative;height:var(--h);padding:0 9px 5%;border-radius:999px 999px 16px 16px;background:var(--plate);box-shadow:inset 0 0 0 5px #fbf1e2,inset 0 0 0 6px #c29a5599}
-.slide i img{width:100%;pointer-events:none}
+.slide i{display:grid;align-items:end;position:relative;height:var(--h);padding:0 9px 5%;border-radius:999px 999px 16px 16px;background:var(--plate);box-shadow:inset 0 0 0 5px #fbf1e2,inset 0 0 0 6px #c29a5599}
+.slide i img{grid-area:1/1;width:100%;pointer-events:none}
+/* packs of 4 and 6 take turns */
+.card .two{position:absolute;left:0;top:0}.two,.n u+u{opacity:0;animation:swap 8s infinite}.slide .one{animation:swapped 8s infinite}
+@keyframes swap{0%,43%{opacity:0}50%,93%{opacity:1}100%{opacity:0}}@keyframes swapped{0%,43%{opacity:1}50%,93%{opacity:0}100%{opacity:1}}
+.n{position:absolute;left:9px;top:9px;display:grid;font-style:normal;font-size:14px;font-weight:600;line-height:1.3;color:var(--v)}.n u{grid-area:1/1;padding:3px 9px;border-radius:8px;background:#fffbf5;text-decoration:none;white-space:nowrap}
+.slide .n{left:12px;top:auto;bottom:12px;font-size:13px}.slide .n u{padding:1px 7px}
 .slide .egg{position:absolute;right:13px;bottom:13px;width:18px;height:18px}
 .slide b{display:block;margin-top:9px;font-weight:500;font-size:15px;line-height:1.25;text-wrap:balance;color:#f3e1cf}
 /* countdown to the New Year */

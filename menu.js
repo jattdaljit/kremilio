@@ -9,17 +9,18 @@ const EGG={green:'Eggless',yellow:'Contains egg',red:'Non-veg'}; // the mark on 
 const PHOTO='Photos are for reference. Every order is made fresh, so yours may look slightly different.';
 const NEWYEAR='2027-01-01T00:00:00+05:30'; // the countdown runs to this moment, in Indian time
 /* Each item: id, name, its web address (at), description, what the photo shows (alt), photo, prices (one for each pack). like:1 means the photo is of a similar flavour, like:2 that it is a sample picture until there is a real photo.
+   sets:[4,6,9] on a group means there is a photo of each pack: name-4.webp, name-6.webp and name-9.webp.
    An item gets the green mark (eggless) unless you add egg:'yellow' (contains egg) or egg:'red' (non-veg). season:'…' on a group makes it the highlighted one. */
 const MENU=[
-{id:'brownies',tab:'Brownies',name:'Brownies',note:'Packs of 4, 6 or 9, cakey or fudgy',packs:['Pack of 4','Pack of 6','Pack of 9'],fudgy:1,items:[
- {id:'brownie-chocolate',name:'Chocolate Brownie',at:'chocolate-brownie',about:'The classic, with a crackled top.',alt:'Thick chocolate brownie square with a crackled top',img:'brownie-chocolate',p:[459,599,849]},
- {id:'brownie-milk',name:'Milk Chocolate Brownie',at:'milk-chocolate-brownie',about:'The classic, made with milk chocolate.',alt:'Milk chocolate brownie square with a crackled top',img:'brownie-milk',like:1,p:[479,619,869]},
- {id:'brownie-nutella',name:'Nutella Brownie',at:'nutella-brownie',about:'Topped with creamy Nutella.',alt:'Brownie square topped with a swirl of chocolate hazelnut spread',img:'brownie-swirl',like:1,p:[549,799,1199]},
- {id:'brownie-biscoff',name:'Biscoff Brownie',at:'biscoff-brownie',about:'Topped with Biscoff spread, crumble and a Lotus biscuit.',alt:'Brownie square topped with Biscoff spread, crumble and a Lotus biscuit',img:'brownie-biscoff',p:[699,1029,1499]},
- {id:'brownie-hazelnut',name:'Hazelnut Brownie',at:'hazelnut-brownie',about:'Topped with hazelnuts and a chocolate drizzle.',alt:'Brownie square topped with hazelnuts and a chocolate drizzle',img:'brownie-hazelnut',p:[699,1029,1499]},
- {id:'brownie-dark',name:'Melted Dark Chocolate Brownie',at:'melted-dark-chocolate-brownie',about:'Finished with melted dark chocolate.',alt:'Brownie square covered in melted dark chocolate',img:'brownie-melt',like:1,p:[489,629,879]},
- {id:'brownie-melted-milk',name:'Melted Milk Chocolate Brownie',at:'melted-milk-chocolate-brownie',about:'Finished with melted milk chocolate.',alt:'Brownie square covered in melted milk chocolate',img:'brownie-melted',like:1,p:[519,659,919]},
- {id:'brownie-walnut',name:'Walnut Brownie',at:'walnut-brownie',about:'Topped with walnuts.',alt:'Brownie square topped with walnuts',img:'brownie-walnut',p:[669,999,1449]},
+{id:'brownies',tab:'Brownies',name:'Brownies',note:'Packs of 4, 6 or 9, cakey or fudgy',packs:['Pack of 4','Pack of 6','Pack of 9'],sets:[4,6,9],fudgy:1,items:[
+ {id:'brownie-chocolate',name:'Chocolate Brownie',at:'chocolate-brownie',about:'The classic, with a crackled top.',alt:'Thick chocolate brownie squares with crackled tops',img:'brownie-chocolate',p:[459,599,849]},
+ {id:'brownie-milk',name:'Milk Chocolate Brownie',at:'milk-chocolate-brownie',about:'The classic, made with milk chocolate.',alt:'Milk chocolate brownie squares with crackled tops',img:'brownie-milk',like:1,p:[479,619,869]},
+ {id:'brownie-nutella',name:'Nutella Brownie',at:'nutella-brownie',about:'Topped with creamy Nutella.',alt:'Brownie squares topped with a swirl of chocolate hazelnut spread',img:'brownie-swirl',like:1,p:[549,799,1199]},
+ {id:'brownie-biscoff',name:'Biscoff Brownie',at:'biscoff-brownie',about:'Topped with Biscoff spread, crumble and a Lotus biscuit.',alt:'Brownie squares, each topped with Biscoff spread, crumble and a Lotus biscuit',img:'brownie-biscoff',p:[699,1029,1499]},
+ {id:'brownie-hazelnut',name:'Hazelnut Brownie',at:'hazelnut-brownie',about:'Topped with hazelnuts and a chocolate drizzle.',alt:'Brownie squares topped with hazelnuts and a chocolate drizzle',img:'brownie-hazelnut',p:[699,1029,1499]},
+ {id:'brownie-dark',name:'Melted Dark Chocolate Brownie',at:'melted-dark-chocolate-brownie',about:'Finished with melted dark chocolate.',alt:'Brownie squares covered in melted dark chocolate',img:'brownie-melt',like:1,p:[489,629,879]},
+ {id:'brownie-melted-milk',name:'Melted Milk Chocolate Brownie',at:'melted-milk-chocolate-brownie',about:'Finished with melted milk chocolate.',alt:'Brownie squares covered in melted milk chocolate',img:'brownie-melted',like:1,p:[519,659,919]},
+ {id:'brownie-walnut',name:'Walnut Brownie',at:'walnut-brownie',about:'Topped with walnuts.',alt:'Brownie squares topped with walnuts',img:'brownie-walnut',p:[669,999,1449]},
  {id:'brownie-bites',name:'Brownie Bites with Chocolate Dip',at:'brownie-bites',about:'Bite-sized brownie cubes with a warm, glossy chocolate dip. Made for sharing.',alt:'Bowl of small brownie cubes beside a glass bowl of chocolate dip',img:'bites',p:[499],packs:['One bowl with dip']}]},
 {id:'brownie-tubs',tab:'Brownie tubs',name:'Brownie tubs',note:'Fudgy brownies only, about 350–400 g',packs:['350–400 g tub'],items:[
  {id:'tub-nutella',name:'Nutella Brownie Tub',at:'nutella-brownie-tub',about:'Fudgy brownies only, drizzled with creamy Nutella.',alt:'Tub of brownie cubes with a chocolate drizzle and chopped nuts',img:'tub-nutty',like:1,p:[549]},
@@ -50,7 +51,9 @@ const rs=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"']/g,
 const mark=(x,k=x.egg||'green')=>`<svg class="egg ${k}" viewBox="0 0 20 20" role="img" aria-label="${EGG[k]}"><rect x="1.500" y="1.500" width="17" height="17" rx="2.500"/>${k==='red'?'<path class="t" d="M10 5l5 9H5Z"/>':'<circle cx="10" cy="10" r="4.600"/>'}</svg>`;
 // the egg mark in words and the allergen icons, for one item or for several
 const has=list=>`<div class="has">${[...new Set(list.map(x=>x.egg||'green'))].map(k=>`<span class="kind">${mark({},k)}${EGG[k]}</span>`).join('')}<div><em>Contains</em>${Object.entries(CONTAINS).map(([i,t])=>`<span>${ico(i)}${t}</span>`).join('')}</div></div>`;
-const ITEMS=Object.create(null);MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,fudgy:c.fudgy}}));
+const ITEMS=Object.create(null);MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,sets:x.packs?null:c.sets,fudgy:c.fudgy}}));
+// the photo of a pack, and what it shows
+const photo=(x,i=0)=>x.sets?`${x.img}-${x.sets[i]}`:x.img,altOf=(x,i=0)=>x.sets?`${x.packs[i]}. ${x.alt}`:x.alt;
 const star='<svg class="star" aria-hidden="true"><use href="#i-star"/></svg>';
 
 // ---------- web addresses: every page has its own, like /eggless-tiramisu/ ----------
@@ -68,10 +71,12 @@ const NAME='Krémilio by Kajal',TITLE={home:'Krémilio by Kajal | Eggless Bakery
 const titleOf=h=>{const t=TITLE[h]||(ITEMS[h.slice(5)]?.name??NAME);return t.includes(NAME)?t:t+' | '+NAME};
 
 // ---------- how each part is drawn ----------
-const card=(x,solo)=>`<div class="card"><a href="${to('item-'+x.id)}" data-h="item-${x.id}"><img src="${pics()}${x.img}-s.webp" alt="${x.alt}" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(${pics()}bg-${x.id}.svg)">${mark(x)}<b>${x.name}</b>${solo===true?`<small>${x.about}</small>`:''}<span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
-const listHTML=tab=>has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}${tab?`<h1>${c.name}</h1>`:`<h2>${c.name}</h2>`}<p>${c.note}</p><div class="grid${c.items[1]?'':' solo'}">${c.items.map(x=>card(x,!c.items[1])).join('')}</div></section>`).join('')
+// packs of 4 and 6 take turns in the photo, with a small label, so one piece is never taken for the pack
+const two=(x,more='')=>x.sets?`<img class="two" src="${pics()}${photo(x,1)}-s.webp" alt="" width="420" height="420" ${more}><em class="n" aria-hidden="true"><u>${x.packs[0]}</u><u>${x.packs[1]}</u></em>`:'';
+const card=(x,solo)=>`<div class="card"><a href="${to('item-'+x.id)}" data-h="item-${x.id}"><img src="${pics()}${photo(x)}-s.webp" alt="${altOf(x)}" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(${pics()}bg-${x.id}.svg)">${two(x,`loading="lazy" style="--art:url(${pics()}bg-${x.id}.svg)"`)}${mark(x)}<b>${x.name}</b>${solo===true?`<small>${x.about}</small>`:''}<span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
+const listHTML=tab=>has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}${tab?`<h1>${c.name}</h1>`:`<h2>${c.name}</h2>`}<p>${c.note}</p><div class="grid${c.items[1]?'':' solo'}">${c.items.map(x=>card(ITEMS[x.id],!c.items[1])).join('')}</div></section>`).join('')
  +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">*${PHOTO}</p>`;
-const itemHTML=(x,from=0)=>`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="${pics()}${x.img}.webp" width="900" height="900" fetchpriority="high" alt="${x.name}: ${x.alt}" style="--art:url(${pics()}bg-${x.id}.svg)">${mark(x)}<span class="ref">*${['Photo for reference','Photo of a similar flavour','Sample picture'][x.like||0]}</span></div>
+const itemHTML=(x,from=0)=>`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="${pics()}${photo(x,from)}.webp" width="900" height="900" fetchpriority="high" alt="${x.name}: ${altOf(x,from)}" style="--art:url(${pics()}bg-${x.id}.svg)">${mark(x)}<span class="ref">*${['Photo for reference','Photo of a similar flavour','Sample picture'][x.like||0]}</span></div>
  <div class="info"><h1 id="i-name">${x.name}</h1><p>${x.about}</p><div class="mine" id="i-mine" hidden></div>${has([x])}
  ${x.p.length>1?`<fieldset><legend>${x.cat.id==='brownies'||x.cat.id==='muffins'?'Pack':'Size'}</legend>${x.p.map((p,i)=>`<label class="pick"><input type="radio" name="p" id="p${i}" value="${i}"${i===from?' checked':''}><span>${x.packs[i]}${x.cat.serves?`<small>${x.cat.serves[i]}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`:`<p>${x.packs[0]}</p>`}
  ${x.fudgy?`<fieldset><legend>Texture</legend><label class="pick"><input type="radio" name="f" id="f0" value="" checked><span>Cakey</span></label><label class="pick"><input type="radio" name="f" id="f1" value="1"><span>Fudgy</span><b>+ ${rs(FUDGY)}</b></label></fieldset>`:''}
@@ -79,7 +84,7 @@ const itemHTML=(x,from=0)=>`<button type="button" class="back" data-back aria-la
  <div class="foot"><div class="step"><button type="button" data-n="-1" aria-label="One less">${ico('minus')}</button><output id="i-n">1</output><button type="button" data-n="1" aria-label="One more">${ico('plus')}</button></div><button type="button" class="big" id="i-add"></button></div>`;
 const tabsHTML=()=>`<a href="${to('menu')}" data-h="menu">All</a>`+MENU.map(c=>`<a href="${to(c.id)}" data-h="${c.id}">${c.season?star:''}${c.tab}</a>`).join('');
 // the sliding row on Home: one from each group in turn, only items with a photo of their own
-const slides=(()=>{const own=MENU.map(c=>c.items.filter(x=>!x.like)),mix=[];for(let i=0;own.some(g=>g[i]);i++)own.forEach(g=>g[i]&&mix.push(g[i]));return mix})();
-const slideHTML=()=>{const set=two=>slides.map(x=>`<a href="${to('item-'+x.id)}" data-h="item-${x.id}" draggable="false"${two?' tabindex="-1" aria-hidden="true"':''}><i><img src="${pics()}${x.img}-s.webp" alt="${two?'':x.alt}" width="420" height="420" draggable="false" decoding="async">${mark(x)}</i><b>${x.name}</b></a>`).join('');return `<div>${set()}${set(1)}</div>`};
-return {SHOP,FUDGY,LATE,EGG,CONTAINS,PHOTO,NEWYEAR,MENU,ITEMS,NAME,AT,BY,SITE,rs,esc,ico,mark,has,star,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML};
+const slides=(()=>{const own=MENU.map(c=>c.items.filter(x=>!x.like)),mix=[];for(let i=0;own.some(g=>g[i]);i++)own.forEach(g=>g[i]&&mix.push(ITEMS[g[i].id]));return mix})();
+const slideHTML=()=>{const set=again=>slides.map(x=>`<a href="${to('item-'+x.id)}" data-h="item-${x.id}" draggable="false"${again?' tabindex="-1" aria-hidden="true"':''}><i><img${x.sets?' class="one"':''} src="${pics()}${photo(x)}-s.webp" alt="${again?'':altOf(x)}" width="420" height="420" draggable="false" decoding="async">${two(x,'draggable="false" decoding="async"')}${mark(x)}</i><b>${x.name}</b></a>`).join('');return `<div>${set()}${set(1)}</div>`};
+return {SHOP,FUDGY,LATE,EGG,CONTAINS,PHOTO,NEWYEAR,MENU,ITEMS,NAME,AT,BY,SITE,rs,esc,ico,mark,has,star,photo,altOf,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML};
 })();

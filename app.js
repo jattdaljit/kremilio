@@ -1,6 +1,6 @@
 // How the shop behaves: the menu, the cart, the delivery check and the WhatsApp message. What is sold is in menu.js.
 {
-const {SHOP,FUDGY,LATE,EGG,PHOTO,NEWYEAR,MENU,ITEMS,AT,BY,SITE,rs,esc,ico,mark,has,star,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML}=KR;
+const {SHOP,FUDGY,LATE,EGG,PHOTO,NEWYEAR,MENU,ITEMS,AT,BY,SITE,rs,esc,ico,mark,has,star,photo,altOf,to,pics,sizeAt,titleOf,listHTML,itemHTML,tabsHTML,slides,slideHTML}=KR;
 // the real site has an address for every page; anywhere else, such as a preview or a page inside another page, #names are used
 SITE.hash=self!==top||!/(^|\.)kremilio\.in$|^localhost$|^127\.|\.github\.io$/.test(location.hostname);SITE.root=SITE.hash?'':new URL('.',document.currentScript.src).pathname;
 document.querySelectorAll('a[data-h]').forEach(a=>{if(!['cart','ask','scan'].includes(a.dataset.h))a.href=to(a.dataset.h)});
@@ -69,11 +69,11 @@ let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.
 // ---------- one item ----------
 let sel;
 function item(id,keep){const x=ITEMS[id],from=Math.max(0,x.p.findIndex((_,i)=>sizeAt(x,i)===new URLSearchParams(location.search).get('size')));sel={x,p:from,f:false,n:1};
- if(!keep||from)$('item').innerHTML=itemHTML(x,from);mine();price()}
+ if(!keep||from)$('item').innerHTML=itemHTML(x,from);mine();price();if(x.sets)setTimeout(()=>x.sets.forEach((_,i)=>{new Image().src=pics()+photo(x,i)+'.webp'}),600)} // the other packs are fetched early, so a change is instant
 // what is already in the cart of this item, one row for each size, to change or remove it here
 function mine(){const L=lines().filter(l=>l.x.id===sel.x.id),e=$('i-mine');e.hidden=!L.length;e.innerHTML=L.length?`<b>In your cart</b>`+L.map(l=>`<div data-k="${l.key}"><span>${l.opt}</span><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'}, ${l.opt}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more, ${l.opt}">${ico('plus')}</button></span><button type="button" class="rm" data-d="-99" aria-label="Remove ${l.opt}">Remove</button></div>`).join(''):''}
 const price=()=>{$('i-n').textContent=sel.n;$('i-add').innerHTML=`Add to cart <span>${rs((sel.x.p[sel.p]+(sel.f?FUDGY:0))*sel.n)}</span>`};
-$('item').addEventListener('change',e=>{if(e.target.name==='p')sel.p=+e.target.value;if(e.target.name==='f')sel.f=!!e.target.value;price()});
+$('item').addEventListener('change',e=>{if(e.target.name==='p'){sel.p=+e.target.value;if(sel.x.sets){const i=document.querySelector('#item .pic');i.src=pics()+photo(sel.x,sel.p)+'.webp';i.alt=sel.x.name+': '+altOf(sel.x,sel.p)}}if(e.target.name==='f')sel.f=!!e.target.value;price()});
 $('item').addEventListener('click',e=>{const d=e.target.closest('.mine [data-d]');if(d){const k=d.closest('[data-k]').dataset.k;put(k,+d.dataset.d);mine();if(!st.cart[k])toast('Removed from your cart');(all('.mine [data-k]').find(r=>r.dataset.k===k)?.querySelector(`[data-d="${d.dataset.d}"]`)||$('i-add')).focus({preventScroll:true});return}
  const n=e.target.closest('[data-n]');if(n){sel.n=Math.min(50,Math.max(1,sel.n+ +n.dataset.n));price()}
  if(e.target.closest('#i-add')){put(`${sel.x.id}|${sel.p}|${sel.f?'f':''}`,sel.n);back();toast('Added to your cart')}});
@@ -120,8 +120,8 @@ let shown;const late=()=>{const el=$('late');if(el)el.hidden=!(ist().getHours()>
 const clock=()=>{if(!$('late'))return;if(shown!==iso(today())&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))cart();else late()};setInterval(clock,2e4);document.addEventListener('visibilitychange',()=>document.hidden||clock());
 function cart(){shown=iso(today());
  const c=$('cart'),L=lines(),y=c.querySelector('.body')?.scrollTop||0;
- if(!L.length){c.innerHTML=head+`<div class="body"><div class="none"><img src="${pics()}brownie-biscoff-s.webp" alt=""><h3>Your cart is empty</h3><p>Add something sweet and it will show up here.</p><a class="big" href="${to('menu')}" data-h="menu">See the menu</a></div></div>`;return}
- c.innerHTML=head+`<div class="body"><div>${arrived?`<p class="moved">${ico('tick')}Your order is here. Check it, then place it on WhatsApp.</p>`:''}${L.map(l=>`<div class="line" data-k="${l.key}"><img src="${pics()}${l.x.img}-s.webp" alt=""><b>${l.x.name}${mark(l.x)}</b><b>${rs(l.price*l.n)}</b><small>${l.opt}</small><div><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'} ${l.x.name}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more ${l.x.name}">${ico('plus')}</button></span><button type="button" class="rm" data-rm>Remove</button></div></div>`).join('')}
+ if(!L.length){c.innerHTML=head+`<div class="body"><div class="none"><img src="${pics()}brownie-biscoff-4-s.webp" alt=""><h3>Your cart is empty</h3><p>Add something sweet and it will show up here.</p><a class="big" href="${to('menu')}" data-h="menu">See the menu</a></div></div>`;return}
+ c.innerHTML=head+`<div class="body"><div>${arrived?`<p class="moved">${ico('tick')}Your order is here. Check it, then place it on WhatsApp.</p>`:''}${L.map(l=>`<div class="line" data-k="${l.key}"><img src="${pics()}${photo(l.x,l.key.split('|')[1])}-s.webp" alt=""><b>${l.x.name}${mark(l.x)}</b><b>${rs(l.price*l.n)}</b><small>${l.opt}</small><div><span class="step"><button type="button" data-d="-1" aria-label="${l.n>1?'One less':'Remove'} ${l.x.name}">${ico(l.n>1?'minus':'bin')}</button><output>${l.n}</output><button type="button" data-d="1" aria-label="One more ${l.x.name}">${ico('plus')}</button></span><button type="button" class="rm" data-rm>Remove</button></div></div>`).join('')}
  <a class="link" href="${to('menu')}" data-h="menu">Add more items</a>
  <div class="blk"><h3>How do you want it?</h3><div class="seg"><button type="button" data-how="delivery" aria-pressed="${st.how==='delivery'}">Delivery</button><button type="button" data-how="pickup" aria-pressed="${st.how==='pickup'}">Pickup</button></div>
  ${st.how==='pickup'?`<div class="loc"><b>Pick up from ${SHOP.place}</b><p>Kajal can share the exact address on WhatsApp.</p></div>`:place()+`<textarea id="addr" rows="1" maxlength="300" aria-label="Delivery address" placeholder="Address: flat, building, area" autocomplete="street-address">${esc(st.addr)}</textarea>`}</div>
