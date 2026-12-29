@@ -228,13 +228,20 @@ function route(){
   if(id&&!(OVER.includes(was)&&sel?.x.id===id))item(id,drawn||!sel&&document.documentElement.dataset.page===h);if(h==='cart'){cart();if(OVER.includes(was)&&was!=='cart'){const b=$('cart').querySelector('.body');if(b)b.scrollTop=cartAt}}if(h==='map')mapPage();if(h==='scan')scan();if(h==='sent')sent();if(h==='ask')askPage();const I=$('item');if(!order){if(OVER.includes(was)&&!id)I.hidden=true;else gone(I,!id)}I.inert=order;if(order)$('cart').classList.toggle('deep',!I.hidden);gone($('cart'),!order);gone($('shade'),!over);$('go').inert=order;$('app').inert=!!over;document.documentElement.classList.toggle('lock',!!over);
   if(!order)document.title=titleOf(h);
  };
- draw();
+ draw();mouse?play([]):middle();
  if(over){$('toast').classList.remove('on');setTimeout(()=>$(id?'item':'cart').querySelector('.back,.big')?.focus({preventScroll:true}),60)}}
 for(const e of ['popstate','hashchange'])addEventListener(e,v=>{if(here()===now&&!location.hash.startsWith('#order='))return;quiet=v.hasUAVisualTransition??iphone;route();quiet=false});
 // on a laptop the page keeps its scrollbar, so nothing shifts; the wheel just doesn't move it while something is open
 for(const i of ['shade','item','cart'])$(i).addEventListener('wheel',e=>{const b=e.target.closest('.body,.info,.map,textarea');if(!b||!b.matches('.map')&&b.scrollHeight<=b.clientHeight)e.preventDefault()},{passive:false});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
 if(st.loc){st.loc.km=far(st.loc.a,st.loc.b);st.near=isFree(st.loc.km)} // a saved location is measured again, in case the kitchen's point has changed
+// ---------- brownie photos change from 4 to 6 on one card at a time: the card under the cursor or, on a touch screen, the cards of the row in the middle, in turn ----------
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;let live=[],beat,settle;
+function play(cards){if(cards.length===live.length&&cards.every((c,i)=>c===live[i]))return;clearTimeout(beat);live.forEach(c=>c.classList.remove('six'));live=cards;if(!cards.length||calm)return;let i=0,on=false;
+ const step=()=>{on=!on;cards[i].classList.toggle('six',on);if(!on)i=(i+1)%cards.length;beat=setTimeout(step,on?2000:cards[1]?700:1800)};beat=setTimeout(step,mouse?250:600)}
+const middle=()=>{clearTimeout(settle);settle=setTimeout(()=>{if($('menu').hidden||$('app').inert||document.hidden)return play([]);const at=all('#list .card').filter(c=>c.querySelector('.two')).map(c=>[c,c.getBoundingClientRect()]).filter(([,r])=>r.top<innerHeight*.8&&r.bottom>innerHeight*.2),off=([,r])=>Math.abs(r.top+r.height/2-innerHeight/2),best=at.reduce((m,x)=>!m||off(x)<off(m)-2?x:m,null);play(best?at.filter(([,r])=>Math.abs(r.top-best[1].top)<4).map(([c])=>c):[])},180)};
+if(mouse){const over=e=>{const c=e.target.closest?.('.card');play(c?.querySelector('.two')?[c]:[])};for(const e of ['pointerover','focusin'])$('list').addEventListener(e,over);for(const e of ['pointerleave','focusout'])$('list').addEventListener(e,()=>play([]))}
+else for(const e of ['scroll','resize','visibilitychange'])(e==='visibilitychange'?document:window).addEventListener(e,middle,{passive:true});
 bar();where();ask();route();
 // once the tabs reach the top of the screen, they leave room for the cart
 const tabs=document.querySelector('.tabs');new IntersectionObserver(([e])=>tabs.classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.bottom<=0)).observe(document.querySelector('.top'));
