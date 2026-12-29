@@ -118,23 +118,21 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .about dt{flex:0 0 104px;color:var(--mut)}.about dd{margin:0}
 
 /* the cart, always at the top right */
-.go{position:fixed;z-index:21;top:calc(10px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rise);color:var(--v);box-shadow:0 2px 10px #2f10132e;view-transition-name:go}
+.go{position:fixed;z-index:21;top:calc(10px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rise);color:var(--v);box-shadow:0 2px 10px #2f10132e}
 .go svg{width:23px;height:23px}.go b{position:absolute;right:-5px;top:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--v);color:var(--cream);box-shadow:0 0 0 2px var(--rise);font-weight:700;font-size:13px;line-height:21px;text-align:center}
 .go.bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.16)}}
 
 /* item and cart pages */
-.page{position:fixed;inset:0;z-index:20;background:var(--paper);display:flex;flex-direction:column;animation:in .3s var(--out)}
-#cart{z-index:22;animation:slide .26s var(--out)}.bye{animation:out .15s forwards!important;pointer-events:none}#cart.bye{animation:off .23s cubic-bezier(.4,0,.8,.4) forwards!important}
-.vt #item{animation:none}
+.page{position:fixed;inset:0;z-index:20;background:var(--paper);display:flex;flex-direction:column;animation:slide .26s var(--out)}
+#cart{z-index:22}.bye{animation:out .15s forwards!important;pointer-events:none}@media(max-width:759px){.page.bye{animation:off .23s cubic-bezier(.4,0,.8,.4) forwards!important}}
 @keyframes slide{from{transform:translateX(100%)}}@keyframes off{to{transform:translateX(100%)}}
-@keyframes in{from{transform:translateY(40px);opacity:0}}
 .body{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .foot{flex:none;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--rise)}
 .foot .big{flex:1;padding:0 18px}
 .back{width:44px;height:44px;border-radius:50%;background:var(--rise);display:grid;place-items:center;box-shadow:0 2px 10px #2f10132e;flex:none}
 .back svg{width:22px;height:22px}
 #item .back{position:absolute;z-index:2;left:14px;top:10px}
-#item .pic{width:100%;height:min(100vw,50svh);object-fit:contain;background:var(--art) center/cover,var(--plate);view-transition-name:pic}
+#item .pic{width:100%;height:min(100vw,50svh);object-fit:contain;background:var(--art) center/cover,var(--plate)}
 .info{padding:22px 20px calc(104px + env(safe-area-inset-bottom,0px))}
 .info h1{font-size:32px}
 .info>p{color:var(--mut);margin-top:8px;font-size:17px}
@@ -185,6 +183,7 @@ textarea::placeholder{color:#8a6d63}
 .days button{background:var(--rise);flex:none;width:68px;min-height:72px;border:1.500px solid var(--line);border-radius:14px;color:var(--mut);line-height:1.2;font-size:15px}
 .days b{display:block;font-size:21px;font-weight:600;color:var(--ink)}
 .days [aria-pressed=true]{background:var(--v);border-color:var(--v);color:#ecd2c0}.days [aria-pressed=true] b{color:var(--cream)}
+.when{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:10px 13px;border-radius:12px;background:#fcf1da;color:var(--ink);font-size:14.500px;line-height:1.4}.when svg{width:18px;height:18px;margin-top:1px;color:var(--v)}.when.ping{animation:ping .9s var(--out)}@keyframes ping{0%{transform:translateY(-6px);opacity:0;box-shadow:0 0 0 1.500px var(--rule)}60%{transform:none;opacity:1;box-shadow:0 0 0 1.500px var(--rule)}}
 .bill{margin:0;padding:6px 16px;background:var(--soft);border-radius:16px}
 .bill div{display:flex;justify-content:space-between;gap:16px;padding:11px 0}
 .bill div+div{border-top:1px solid #e6d5bf}
@@ -225,8 +224,6 @@ textarea::placeholder{color:#8a6d63}
  #cart{left:auto;width:480px;box-shadow:-20px 0 60px #22060a40}
  #item,#cart{animation:fade .2s}#cart.bye{animation:out .15s forwards!important}#cart.deep{box-shadow:0 0 0 200vmax #22060a94}
 }
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-::view-transition-group(pic){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* an older # link: nothing is shown until the right page is in place */
 .hold body{visibility:hidden;animation:show 0s 1.500s forwards}@keyframes show{to{visibility:visible}}

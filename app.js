@@ -70,10 +70,12 @@ let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.
 
 // ---------- one item ----------
 let sel;
+const large=(x,i)=>{const n=new Image();n.src=pics()+photo(x,i)+'.webp';return n.decode?n.decode().then(()=>n.src,()=>n.src):Promise.resolve(n.src)},still=(x,i)=>sel.x===x&&sel.p===i&&document.querySelector('#item .pic');
 function item(id,keep){const x=ITEMS[id],from=Math.max(0,x.p.findIndex((_,i)=>sizeAt(x,i)===new URLSearchParams(location.search).get('size')));sel={x,p:from,f:false,n:1};
- if(!keep||from)$('item').innerHTML=itemHTML(x,from);price();if(x.sets)setTimeout(()=>x.sets.forEach((_,i)=>{new Image().src=pics()+photo(x,i)+'.webp'}),600)} // the other packs are fetched early, so a change is instant
+ if(!keep||from){$('item').innerHTML=itemHTML(x,from,true);Promise.all([large(x,from),new Promise(ok=>setTimeout(ok,320))]).then(([src])=>{const e=still(x,from);if(e)e.src=src})}
+ price();if(x.sets)setTimeout(()=>x.sets.forEach((_,i)=>large(x,i)),600)} // the other packs are fetched early, so a change is instant
 const price=()=>{$('i-n').textContent=sel.n;$('i-add').innerHTML=`Add to cart <span>${rs((sel.x.p[sel.p]+(sel.f?FUDGY:0))*sel.n)}</span>`};
-$('item').addEventListener('change',e=>{if(e.target.name==='p'){sel.p=+e.target.value;if(sel.x.sets){const i=document.querySelector('#item .pic');i.src=pics()+photo(sel.x,sel.p)+'.webp';i.alt=sel.x.name+': '+altOf(sel.x,sel.p)}}if(e.target.name==='f')sel.f=!!e.target.value;price()});
+$('item').addEventListener('change',e=>{if(e.target.name==='p'){sel.p=+e.target.value;if(sel.x.sets){const {x,p}=sel;large(x,p).then(src=>{const i=still(x,p);if(i){i.src=src;i.alt=x.name+': '+altOf(x,p)}})}}if(e.target.name==='f')sel.f=!!e.target.value;price()});
 $('item').addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n){sel.n=Math.min(50,Math.max(1,sel.n+ +n.dataset.n));price()}
  if(e.target.closest('#i-add')){put(`${sel.x.id}|${sel.p}|${sel.f?'f':''}`,sel.n);back();toast('Added to your cart')}});
 
@@ -125,7 +127,7 @@ function cart(){shown=iso(today());
  <a class="link" href="${to('menu')}" data-h="menu">Add more items</a>
  <div class="blk"><h3>How do you want it?</h3><div class="seg"><button type="button" data-how="delivery" aria-pressed="${st.how==='delivery'}">Delivery</button><button type="button" data-how="pickup" aria-pressed="${st.how==='pickup'}">Pickup</button></div>
  ${st.how==='pickup'?`<div class="loc"><b>Pick up from ${SHOP.place}</b><p>Kajal can share the exact address on WhatsApp.</p></div>`:place()+`<textarea id="addr" rows="1" maxlength="300" aria-label="Delivery address" placeholder="Address: flat, building, area" autocomplete="street-address">${esc(st.addr)}</textarea>`}</div>
- <div class="blk"><h3>Which day?</h3><div class="days">${days().map(d=>`<button type="button" data-day="${iso(d)}" aria-pressed="${iso(d)===iso(day())}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`).join('')}</div></div>
+ <div class="blk"><h3>Which day?</h3><div class="days">${days().map(d=>`<button type="button" data-day="${iso(d)}" aria-pressed="${iso(d)===iso(day())}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`).join('')}</div><p class="when" id="when" role="status">${ico('clock')}Once your order is paid for, Kajal will confirm the time on WhatsApp.</p></div>
  <div class="blk"><h3>Anything Kajal should know?</h3><textarea id="note" rows="1" maxlength="300" aria-label="Note for Kajal" placeholder="Add a note (optional)">${esc(st.note)}</textarea></div>
  <div class="blk"><h3>Bill</h3><dl class="bill"><div><dt>${count()} item${count()>1?'s':''}*</dt><dd>${rs(total())}</dd></div><div><dt>Delivery</dt><dd id="fee">${fee()}</dd></div><div class="sum"><dt>Total</dt><dd>${rs(total())}</dd></div></dl><p class="safe">*${PHOTO}</p></div><div class="blk">${has(L.map(l=>l.x))}</div></div></div>
  <div class="foot"><div class="moved" id="late" role="status" hidden>${ico('clock')}<span><b>Kajal will confirm the time on WhatsApp</b>It’s past 10 pm, so tomorrow’s order won’t ${st.how==='pickup'?'be ready':'arrive'} early in the morning.</span></div>${phone?`<a class="big wa" id="placeit" target="_blank" rel="noopener">${ico('chat')}Place on WhatsApp, ${rs(total())}</a><p>Opens WhatsApp with your order typed in</p>`:`<a class="big" href="#scan" data-h="scan">Place order, ${rs(total())}</a><p>Next, scan a code to finish on your phone</p>`}</div>`;
@@ -143,50 +145,66 @@ function askPage(){$('cart').innerHTML=head.replace('Your order','Ask Kajal on W
  <ol><li><i>1</i>Open the camera on your phone.</li><li><i>2</i>Point it at the code and tap the link.</li><li><i>3</i>WhatsApp opens with this message. Press send.</li></ol></div></div>
  <div class="foot"><a class="big ghost" href="${esc(wa(asking))}" target="_blank" rel="noopener">${ico('chat')}Use WhatsApp on this device</a><div class="also"><a class="link" href="tel:+${SHOP.phone}">Call +91 70939 90902</a></div></div>`;drawCode($('code'),wa(asking))}
 // ---------- choosing a place: search for it, or move the map under the pin. The map is fetched only when it is opened ----------
-let M=null,lib;const mapLib=()=>lib??=new Promise((ok,no)=>{const c=document.createElement('link'),s=document.createElement('script'),f=SITE.root+'map/leaflet-1.9.4.';c.rel='stylesheet';c.href=f+'css';s.src=f+'js';let n=2;c.onload=s.onload=()=>--n||ok(window.L);c.onerror=s.onerror=()=>{lib=null;no()};document.head.append(c,s)});
-const found={},lookUp=async(path,q,signal)=>{const u=MAP.find+path+'?'+new URLSearchParams({...q,lang:'en'});if(found[u])return found[u];const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);signal?.addEventListener('abort',()=>c.abort());try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return found[u]=(await r.json()).features||[]}finally{clearTimeout(t)}};
-// a place as people say it: the name, then the area
-const words=f=>{const p=f.properties;return[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.locality,p.district,p.city].filter(Boolean))]},short=f=>{const p=f.properties,w=words(f);return[...new Set([w[0],p.district||p.locality||p.city].filter(Boolean))].join(', ')};
+// Each map answers the same way: open() draws it, find() searches, near() names a spot.
+let M=null;const fetchJS=(src,css)=>new Promise((ok,no)=>{const s=document.createElement('script');let n=css?2:1;const one=()=>--n||ok();s.src=src;s.onload=one;s.onerror=no;document.head.append(s);if(css){const c=document.createElement('link');c.rel='stylesheet';c.href=css;c.onload=one;c.onerror=no;document.head.append(c)}});
+const within=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(no,ms))]),unique=a=>[...new Set(a.filter(Boolean))];
+const free=(()=>{let lib;const seen={},ask=async(path,q)=>{const u=MAP.find+path+'?'+new URLSearchParams({...q,lang:'en'});if(seen[u])return seen[u];const r=await fetch(u);if(!r.ok)throw r.status;return seen[u]=(await r.json()).features||[]};
+ const words=f=>{const p=f.properties;return unique([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.locality,p.district,p.city])},short=f=>{const p=f.properties;return unique([words(f)[0],p.district||p.locality||p.city]).join(', ')};
+ return{async open(el,at,zoom,on){await(lib??=fetchJS(SITE.root+'map/leaflet-1.9.4.js',SITE.root+'map/leaflet-1.9.4.css').catch(e=>{lib=null;throw e}));if(!el.isConnected)return;const L=window.L,m=L.map(el,{zoomControl:false,minZoom:10,attributionControl:false}).setView(at,zoom);let seen=false,bad=0,over=false;
+   L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors').addTo(m);if(!phone)L.control.zoom({position:'bottomright'}).addTo(m);
+   L.tileLayer(MAP.tiles,{maxZoom:19}).on('tileload',()=>seen=true).on('tileerror',()=>{if(!seen&&!over&&++bad>5){over=true;on.broken()}}).addTo(m);
+   m.on('movestart',on.move).on('dragstart',on.drag).on('moveend',()=>{const c=m.getCenter();on.rest(c.lat,c.lng)});
+   return{to:(a,b)=>m.setView([a,b],17,{animate:!calm}),end:()=>m.remove()}},
+  find:async q=>(await ask('api/',{q,limit:6,lat:MAP.start[0],lon:MAP.start[1],bbox:MAP.box.join(',')})).filter(f=>words(f).length).map(f=>{const [title,...more]=words(f),[b,a]=f.geometry.coordinates;return{title,more:more.join(', '),name:short(f),spot:async()=>[a,b]}}),
+  near:async(a,b)=>{const [f]=await ask('reverse',{lat:a,lon:b,limit:1});return f?short(f):''}}})();
+const google=(()=>{let lib,token;const G=()=>window.google.maps,[west,south,east,north]=MAP.box;
+ return{async open(el,at,zoom,on){await(lib??=new Promise((ok,no)=>{window.kremilioMap=ok;window.gm_authFailure=()=>{usual=free;on.refused()};fetchJS(`https://maps.googleapis.com/maps/api/js?key=${googleKey}&v=weekly&loading=async&libraries=places&language=en&region=IN&callback=kremilioMap`).catch(no)}));if(!el.isConnected)return;const{Map:Draw}=await G().importLibrary('maps');if(!el.isConnected)return;
+   const m=new Draw(el,{center:{lat:at[0],lng:at[1]},zoom,minZoom:10,disableDefaultUI:true,zoomControl:!phone,gestureHandling:'greedy',clickableIcons:false}),T=[];let first=true,moving=false;
+   T.push(m.addListener('center_changed',()=>{if(!first&&!moving){moving=true;on.move()}}),m.addListener('dragstart',on.drag),m.addListener('idle',()=>{if(first){first=false;return}if(!moving)return;moving=false;const c=m.getCenter();on.rest(c.lat(),c.lng())}));
+   return{to:(a,b)=>{m.setZoom(17);m.panTo({lat:a,lng:b})},end:()=>T.forEach(t=>t.remove())}},
+  async find(q){const{AutocompleteSuggestion:A,AutocompleteSessionToken:S}=await G().importLibrary('places');token??=new S();const{suggestions}=await A.fetchAutocompleteSuggestions({input:q,sessionToken:token,locationRestriction:{west,south,east,north},language:'en',region:'in'});
+   return suggestions.map(s=>s.placePrediction).filter(Boolean).slice(0,6).map(p=>{const title=p.mainText?.text||p.text.text,more=p.secondaryText?.text||'';return{title,more,name:unique([title,more.split(', ')[0]]).join(', '),spot:async()=>{const l=p.toPlace();token=null;await l.fetchFields({fields:['location']});return[l.location.lat(),l.location.lng()]}}})},
+  async near(a,b){const{Geocoder:N}=await G().importLibrary('geocoding'),{results}=await new N().geocode({location:{lat:a,lng:b}}),r=results.find(x=>!x.types.includes('plus_code'));return r?r.formatted_address.split(', ').filter(t=>!/^[\dA-Z]{4,}\+[\dA-Z]{2,}/.test(t)).slice(0,2).join(', '):''}}})();
+let usual,googleKey;const whichMap=async()=>usual??=await within(fetch(SITE.root+'map/google-key.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():''),4000).catch(()=>'').then(t=>(googleKey=/^AIza[\w-]{30,}$/.exec(t.trim())?.[0])?google:free);
 function mapPage(){
  const c=$('cart');c.innerHTML=head.replace('Your order','Choose the place')+`<div class="map"><div id="map"></div><svg class="drop" viewBox="0 0 36 46" aria-hidden="true"><path d="M18 45C14 36 3 29 3 17.500a15 15 0 0 1 30 0C33 29 22 36 18 45Z"/><circle cx="18" cy="17.500" r="5"/></svg>
  <div class="find" role="search"><label>${ico('find')}<input id="find" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" aria-label="Search for a place" placeholder="Search area, building or street"></label><div id="found" role="status" hidden></div></div></div>
  <div class="foot"><p id="spot" role="status"></p><button type="button" class="big" id="use" disabled>Deliver here</button></div>`;
- const S=$('spot'),use=$('use'),box=$('find'),out=$('found'),say=(a,b)=>S.innerHTML=`<b>${a}</b>${b}`,list=html=>{out.innerHTML=html;out.hidden=!html};let at=null,fixed=null,wait,typing,old;
+ const S=$('spot'),use=$('use'),box=$('find'),out=$('found'),pin=c.querySelector('.drop'),el=$('map'),say=(a,b)=>S.innerHTML=`<b>${a}</b>${b}`,list=html=>{out.innerHTML=html;out.hidden=!html};let at=null,fixed=null,wait,typing,turnOf=0;
  const show=()=>{const f=isFree(at.km),t=about(at.km);use.disabled=false;say(esc(at.name||'Pinned place'),`${t[0].toUpperCase()+t.slice(1)} away. ${f?'Delivery is free.':f===null?'That may be too far, so check with Kajal.':'You pay the Rapido fare.'}`)};
  say('Move the map to the place','Or search for it at the top.');
  use.onclick=()=>{turn++;looking=false;st.loc=at;st.near=isFree(at.km);save();where();back()};
- async function find(){const q=box.value.trim();old?.abort();if(q.length<3){old=null;return list('')}const me=old=new AbortController();
-  try{const F=(await lookUp('api/',{q,limit:6,lat:MAP.start[0],lon:MAP.start[1],bbox:MAP.box.join(',')},me.signal)).filter(f=>words(f).length);if(me!==old||!out.isConnected)return;
+ const sorry='<p>The search isn’t working right now. You can still move the map to the place.</p>';
+ async function find(){const q=box.value.trim(),me=++turnOf;if(q.length<3)return list('');
+  try{const F=await within(usual.find(q),8000);if(me!==turnOf||!out.isConnected)return;
    if(!F.length)return list('<p>Nothing found near Hyderabad. Try the area or a street, then move the map.</p>');
-   list(F.map((f,i)=>{const [a,...b]=words(f);return`<button type="button" data-i="${i}">${ico('pin')}<span><b>${esc(a)}</b>${esc(b.join(', '))}</span></button>`}).join(''));
-   out.onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!M)return;const f=F[b.dataset.i],[lng,lat]=f.geometry.coordinates;fixed={a:lat,b:lng,name:short(f)};box.value=words(f)[0];old=null;list('');box.blur();M.setView([lat,lng],17,{animate:!calm})}
-  }catch{if(me===old&&out.isConnected)list('<p>The search isn’t working right now. You can still move the map to the place.</p>')}}
+   list(F.map((f,i)=>`<button type="button" data-i="${i}">${ico('pin')}<span><b>${esc(f.title)}</b>${esc(f.more)}</span></button>`).join(''));
+   out.onclick=async e=>{const b=e.target.closest('[data-i]');if(!b||!M)return;const f=F[b.dataset.i],mine=++turnOf;box.value=f.title;list('');box.blur();try{const [a,l]=await within(f.spot(),8000);if(mine!==turnOf||!M)return;fixed={a,b:l,name:f.name};at=picked(a,l,f.name);show();M.to(a,l)}catch{if(mine===turnOf)list(sorry)}}
+  }catch{if(me===turnOf&&out.isConnected)list(sorry)}}
  box.oninput=()=>{clearTimeout(typing);typing=setTimeout(find,350)};
  box.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=out.querySelector('button');if(b)b.click();else{clearTimeout(typing);find()}}else if(e.key==='Escape'&&!out.hidden){e.stopPropagation();list('')}else if(e.key==='ArrowDown'){e.preventDefault();out.querySelector('button')?.focus()}};
  out.onkeydown=e=>{const n={ArrowDown:'nextElementSibling',ArrowUp:'previousElementSibling'}[e.key];if(n){e.preventDefault();(document.activeElement[n]||box).focus()}else if(e.key==='Escape'){e.stopPropagation();list('');box.focus()}};
  // without the map the order still works: the address is typed instead
- const broken=t=>{if(M){M.remove();M=null}c.querySelector('.map').classList.add('off');$('map').innerHTML=`<p>${t}</p>`;say('Type the address instead','Go back and fill in the address box.');use.hidden=true};
+ const broken=t=>{if(!el.isConnected)return;M?.end();M=null;c.querySelector('.map').classList.add('off');el.innerHTML=`<p>${t}</p>`;say('Type the address instead','Go back and fill in the address box.');use.hidden=true};
  if(framed)return broken('The map opens only on kremilio.in.');
- mapLib().then(L=>{if(now!=='map'||M||!$('map'))return;const s=st.loc;let seen=false,bad=0;
-  M=L.map('map',{zoomControl:false,minZoom:10,attributionControl:false}).setView(s?[s.a,s.b]:MAP.start,s?16:13);
-  L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors').addTo(M);if(!phone)L.control.zoom({position:'bottomright'}).addTo(M);
-  L.tileLayer(MAP.tiles,{maxZoom:19}).on('tileload',()=>seen=true).on('tileerror',()=>{if(!seen&&++bad>5&&M)broken('The map couldn’t load.')}).addTo(M);
-  if(s){at=picked(s.a,s.b,s.name||'');show()}
-  const pin=c.querySelector('.drop');M.on('movestart',()=>{pin.classList.add('up');clearTimeout(wait)});M.on('dragstart',()=>list(''));
-  M.on('moveend',()=>{pin.classList.remove('up');const {lat,lng}=M.getCenter(),k=[fixed,s].find(o=>o&&Math.abs(o.a-lat)+Math.abs(o.b-lng)<2e-4);at=picked(lat,lng,k?.name||'');show();clearTimeout(wait);if(k?.name)return;const mine=at;
-   wait=setTimeout(async()=>{try{const [f]=await lookUp('reverse',{lat:mine.a,lon:mine.b,limit:1});if(f&&at===mine&&S.isConnected){const n=short(f);if(n){mine.name='Near '+n;show()}}}catch{}},600)})}).catch(()=>now==='map'&&broken('The map couldn’t load.'))}
+ const s=st.loc;if(s){at=picked(s.a,s.b,s.name||'');show()}
+ const on={move(){pin.classList.add('up');clearTimeout(wait)},drag:()=>list(''),broken:()=>broken('The map couldn’t load.'),refused:()=>el.isConnected&&mapPage(), // Google turned the key down: the page starts again with the other map
+  rest(a,b){pin.classList.remove('up');const k=[fixed,s].find(o=>o&&Math.abs(o.a-a)+Math.abs(o.b-b)<2e-4);at=picked(a,b,k?.name||'');show();clearTimeout(wait);if(k?.name)return;const mine=at;
+   wait=setTimeout(async()=>{try{const n=await within(usual.near(mine.a,mine.b),8000);if(n&&at===mine&&S.isConnected){mine.name='Near '+n;show()}}catch{}},600)}};
+ const start=()=>whichMap().then(w=>within(w.open(el,s?[s.a,s.b]:MAP.start,s?16:13,on),15000)).then(m=>{if(!m)return;if(el.isConnected)M=m;else m.end()});
+ M?.end();M=null;start().catch(()=>{if(usual===google&&el.isConnected){usual=free;return start()}throw 0}).catch(()=>broken('The map couldn’t load.'))}
 function sent(){$('cart').innerHTML=`<div class="body"><div class="none"><span class="tick">${ico('chat')}</span><h3 id="c-name">Now press send in WhatsApp</h3><p>Your order is typed in and ready. It reaches Kajal once you send it, and she’ll confirm it there.</p><a class="big wa" href="${esc(wa(message()))}" target="_blank" rel="noopener">${ico('chat')}Open WhatsApp again</a><a class="link" href="#cart" data-h="cart">Change my order</a><button type="button" class="link" data-new>I’ve sent it. Start a new order</button><a class="link" href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener">${ico('camera')}Follow @kremiliobykajal</a></div></div>`}
 $('cart').addEventListener('input',e=>{if(e.target.id==='addr')st.addr=e.target.value;if(e.target.id==='note')st.note=e.target.value;save();link()});
 $('cart').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,k=b.closest('.line')?.dataset.k;let hit=true;
  if(d.d)put(k,+d.d);else if('rm'in d)put(k,-99);else if(d.how)st.how=d.how;else if('unloc'in d)st.loc=null,st.near=null,where();else if(d.day)st.day=d.day;
  else if('copy'in d)return void copy(message().replace(/\*/g,''));
  else if('loc'in d)return locate();else if('map'in d)return go('map');else if('new'in d){arrived=false;st=fresh();save();bar();where();return go('menu')}else hit=false;
- if(hit){save();cart()}if(b.id==='placeit')setTimeout(()=>go('sent'),350)});
+ if(hit){save();cart();if(d.day)$('when')?.classList.add('ping')}if(b.id==='placeit')setTimeout(()=>go('sent'),350)});
 
 // ---------- moving between pages; the site opens on Home, and the phone's back button works too ----------
 const trail=[];let now=null,base='menu',quiet=false,cartAt=0;
 // a page leaves with a short movement, unless the phone already showed one for its own back gesture
-const small=()=>innerWidth<760,iphone=/iPhone|iPod/.test(navigator.userAgent),gone=(el,off)=>{clearTimeout(el.t);el.classList.remove('bye');if(!off||el.hidden)return void(el.hidden=off);if(calm||quiet||document.hidden||document.documentElement.classList.contains('vt'))return void(el.hidden=true);el.classList.add('bye');el.t=setTimeout(()=>{el.hidden=true;el.classList.remove('bye')},el.id==='cart'&&small()?230:150)};
+const small=()=>innerWidth<760,iphone=/iPhone|iPod/.test(navigator.userAgent),gone=(el,off)=>{clearTimeout(el.t);el.classList.remove('bye');if(!off||el.hidden)return void(el.hidden=off);if(calm||quiet||document.hidden)return void(el.hidden=true);el.classList.add('bye');el.t=setTimeout(()=>{el.hidden=true;el.classList.remove('bye')},small()?230:150)};
 const OVER=['cart','scan','sent','ask','map'],known=h=>h in AT||OVER.includes(h);
 // which page the address stands for: /eggless-tiramisu/, or an older link such as #item-tiramisu-classic
 const atPath=()=>{const p=location.pathname.slice(SITE.root.length).replace(/index\.html$/,'').replace(/([^/])$/,'$1/');return BY[p]||'home'};
@@ -200,19 +218,17 @@ function route(){
  if(location.hash.startsWith('#order=')){const ok=unpack(location.hash.slice(1));history.replaceState(null,'',url(ok?'cart':'menu'));bar();where()}
  let h=here();if((h==='sent'||h==='scan')&&!count())h='cart';if(h==='map'&&now===null){h='cart';history.replaceState(null,'',url(h))}const id=h.startsWith('item-')&&h.slice(5);if(!SITE.hash&&location.hash&&!OVER.includes(h))history.replaceState(null,'',url(h)); // an older # link gets its new address
  if(now!==null&&h!==now){if(trail[trail.length-1]===h)trail.pop();else trail.push(now)}
- const was=now;now=h;const order=OVER.includes(h),over=id||order,wasItem=was?.startsWith('item-')&&was.slice(5),pic=i=>i&&document.querySelector(`[data-pic="${i}"]`);
+ const was=now;now=h;const order=OVER.includes(h),over=id||order;
  // the first page arrives already drawn, so it is left as it is
  const drawn=was===null&&document.documentElement.dataset.page===h;
  if(was==='cart')cartAt=$('cart').querySelector('.body')?.scrollTop||0;
- const draw=()=>{if(M&&h!=='map'){M.remove();M=null}
+ const draw=()=>{if(M&&h!=='map'){M.end();M=null}
   if(!over&&(h!==base||was===null)){const top=base==='home';base=h;$('home').hidden=h!=='home';$('menu').hidden=h==='home';if(h!=='home'){const y=$('menu').querySelector('.top').offsetHeight;menu(h==='menu'?'':h,drawn);if(top&&was!==null)scrollTo(0,0);else if(was!==null&&scrollY>y)scrollTo(0,y)}else{slider();if(was!==null)scrollTo(0,0)}}
   if(was===null&&over){menu('',drawn);$('home').hidden=true;$('menu').hidden=false} // opened from a link to one item or the cart
   if(id&&!(OVER.includes(was)&&sel?.x.id===id))item(id,drawn||!sel&&document.documentElement.dataset.page===h);if(h==='cart'){cart();if(OVER.includes(was)&&was!=='cart'){const b=$('cart').querySelector('.body');if(b)b.scrollTop=cartAt}}if(h==='map')mapPage();if(h==='scan')scan();if(h==='sent')sent();if(h==='ask')askPage();const I=$('item');if(!order){if(OVER.includes(was)&&!id)I.hidden=true;else gone(I,!id)}I.inert=order;if(order)$('cart').classList.toggle('deep',!I.hidden);gone($('cart'),!order);gone($('shade'),!over);$('go').inert=order;$('app').inert=!!over;document.documentElement.classList.toggle('lock',!!over);
   if(!order)document.title=titleOf(h);
-  all('[data-pic]').forEach(i=>i.style.viewTransitionName='');if(wasItem&&!over){const p=pic(wasItem);if(p)p.style.viewTransitionName='pic'}
  };
- // the photo grows from the menu into the item page, and shrinks back
- if(was!==null&&document.startViewTransition&&!calm&&!quiet&&!document.hidden&&small()&&(id&&!was.startsWith('item-')&&!OVER.includes(was)||wasItem&&!over)){document.documentElement.classList.add('vt');const p=id&&pic(id);if(p)p.style.viewTransitionName='pic';const v=document.startViewTransition(draw),end=()=>{document.documentElement.classList.remove('vt');all('[data-pic]').forEach(i=>i.style.viewTransitionName='')};v.ready.catch(()=>{});v.finished.then(end,end)}else draw();
+ draw();
  if(over){$('toast').classList.remove('on');setTimeout(()=>$(id?'item':'cart').querySelector('.back,.big')?.focus({preventScroll:true}),60)}}
 for(const e of ['popstate','hashchange'])addEventListener(e,v=>{if(here()===now&&!location.hash.startsWith('#order='))return;quiet=v.hasUAVisualTransition??iphone;route();quiet=false});
 // on a laptop the page keeps its scrollbar, so nothing shifts; the wheel just doesn't move it while something is open
