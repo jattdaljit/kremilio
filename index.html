@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Krémilio by Kajal</title>
 <script>/* New Year look: switches itself off after this date */ if(Date.now()<Date.parse('2027-01-11T00:00:00+05:30'))document.documentElement.className='ny'</script>
-<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a New Year countdown, a sliding row of bakes and how to order, then the menu: brownies, brownie tubs, cheesecakes, muffins and seasonal plum cake. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Allergen icons and egg marks. Burgundy, ivory and gold, minimal, with a Happy New Year 2027 look until 10 January 2027. Also: food ordering menu, bakery shop, cart and checkout.">
-<meta name="description" content="Order eggless brownies, cheesecakes, muffins and plum cake, made fresh in Hyderabad. Place your order on WhatsApp.">
+<meta name="claude:search" content="Online ordering app for Krémilio by Kajal, an eggless bakery in Kondapur, Hyderabad. Opens on a home page with the logo, a New Year countdown, a sliding row of bakes and how to order, then the menu: brownies, brownie tubs, cheesecakes, tiramisu, muffins and festive plum cake. Tap an item for a big photo, pick size and quantity, add to cart, check free delivery within 3 km, then place the order on WhatsApp. Allergen icons and egg marks. Burgundy, ivory and gold, minimal, with a Happy New Year 2027 look until 10 January 2027. Also: food ordering menu, bakery shop, cart and checkout.">
+<meta name="description" content="Order eggless brownies, cheesecakes, tiramisu, muffins and plum cake, made fresh in Hyderabad. Place your order on WhatsApp.">
 <meta property="og:title" content="Krémilio by Kajal">
-<meta property="og:description" content="Eggless brownies, cheesecakes, muffins and plum cake, made fresh on order in Hyderabad.">
+<meta property="og:description" content="Eggless brownies, cheesecakes, tiramisu, muffins and plum cake, made fresh on order in Hyderabad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#35080f">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
@@ -54,6 +54,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .card span{display:block;color:var(--mut);margin-top:2px}
 .view{position:absolute;right:9px;top:calc(100cqw - 45px);min-width:68px;height:36px;padding:0 15px;border-radius:18px;background:var(--v);color:var(--cream);display:grid;place-items:center;box-shadow:0 3px 12px #2f101338;font-style:normal;font-weight:700;font-size:15.500px}
 .card{container-type:inline-size}
+.solo{grid-template-columns:minmax(0,520px)}.solo a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:center}.solo a{grid-template-rows:1fr auto auto 1fr}.solo img{grid-row:1/5}.solo b{align-self:end;margin:0;font-size:19px}.solo small{margin-top:4px;color:var(--mut);font-size:15px;line-height:1.35}.solo .card span{margin-top:8px}.solo a::after{content:''}.solo .card .egg{right:calc(50% + 18px)}.solo .view{right:calc(50% + 18px);top:calc(50cqw - 54px)}
 .card img{transition:transform .2s}.card a:active img{transform:scale(.97)}
 .list .season{margin-top:40px;padding:24px 16px 26px;border-radius:24px;background:radial-gradient(90% 60% at 50% 100%,#8a2032,#5e1220 60%,var(--deep));color:var(--cream);box-shadow:inset 0 0 0 5px var(--deep),inset 0 0 0 6px #c29a5599}
 .list section.season::before{display:none}
@@ -292,7 +293,7 @@ const LATE=22; // from this hour, Indian time, an order for tomorrow shows the '
 const EGG={green:'Eggless',yellow:'Contains egg',red:'Non-veg'}; // the mark on each photo
 const PHOTO='Photos are for reference. Every order is made fresh, so yours may look slightly different.';
 const NEWYEAR='2027-01-01T00:00:00+05:30'; // the countdown runs to this moment, in Indian time
-/* Each item: id, name, description, photo, prices (one for each pack). like:1 means the photo is of a similar flavour.
+/* Each item: id, name, description, photo, prices (one for each pack). like:1 means the photo is of a similar flavour, like:2 that it is a sample picture until there is a real photo.
    An item gets the green mark (eggless) unless you add egg:'yellow' (contains egg) or egg:'red' (non-veg). season:'…' on a group makes it the highlighted one. */
 const MENU=[
 {id:'brownies',tab:'Brownies',name:'Brownies',note:'Packs of 4, 6 or 9, cakey or fudgy',packs:['Pack of 4','Pack of 6','Pack of 9'],fudgy:1,items:[
@@ -304,26 +305,29 @@ const MENU=[
  {id:'brownie-dark',name:'Melted Dark Chocolate Brownie',about:'Finished with melted dark chocolate.',img:'brownie-melt',like:1,p:[489,629,879]},
  {id:'brownie-melted-milk',name:'Melted Milk Chocolate Brownie',about:'Finished with melted milk chocolate.',img:'brownie-melted',like:1,p:[519,659,919]},
  {id:'brownie-walnut',name:'Walnut Brownie',about:'Topped with walnuts.',img:'brownie-walnut',p:[669,999,1449]},
- {id:'brownie-bites',name:'Brownie Bites with Chocolate Dip',about:'Bite-sized brownie cubes with a warm, glossy chocolate dip. Made for sharing.',img:'bites',p:[499],packs:['One bowl with dip'],plain:1}]},
-{id:'brownie-tubs',tab:'Brownie tubs',name:'Brownie tubs',note:'Brownie cubes in a tub, 250 g or 450 g',packs:['250 g','450 g'],items:[
- {id:'tub-nutella',name:'Nutella Brownie Tub',about:'Brownie cubes drizzled with creamy Nutella.',img:'tub-nutty',like:1,p:[300,550]},
- {id:'tub-biscoff',name:'Biscoff Brownie Tub',about:'Caramelised Biscoff spread and biscuit crumble.',img:'tub-biscoff',p:[350,650]},
- {id:'tub-double',name:'Double Chocolate Brownie Tub',about:'Dark chocolate ganache and chocolate curls.',img:'tub-choc',p:[330,620]},
- {id:'tub-kitkat',name:'KitKat Brownie Tub',about:'Topped with crunchy KitKat and drizzle.',img:'tub-kitkat',like:1,p:[330,620]},
- {id:'tub-kinder',name:'Kinder Bueno Brownie Tub',about:'Silky hazelnut cream and Kinder Bueno chunks.',img:'tub-kinder',like:1,p:[400,720]}]},
-{id:'cheesecakes',tab:'Cheesecakes',name:'Cheesecake jars',note:'200 ml glass jars. Keep refrigerated and serve cold.',packs:['200 ml jar'],items:[
- {id:'jar-classic',name:'Classic Cheesecake',about:'Smooth vanilla cream cheese on a golden biscuit base.',img:'jar-classic',p:[229]},
- {id:'jar-biscoff',name:'Biscoff Cheesecake',about:'Lotus Biscoff spread and a crumb crown.',img:'jar-biscoff',p:[269]},
- {id:'jar-blueberry',name:'Blueberry Cheesecake',about:'Topped with glossy blueberry compote.',img:'jar-blueberry',p:[259]},
- {id:'jar-nutella',name:'Nutella Cheesecake',about:'Rich Nutella swirled over chilled cream cheese.',img:'jar-nutella',like:1,p:[249]},
- {id:'jar-triple',name:'Triple Chocolate Cheesecake',about:'Three layers of dark and milk chocolate silk.',img:'jar-choc',p:[249]}]},
+ {id:'brownie-bites',name:'Brownie Bites with Chocolate Dip',about:'Bite-sized brownie cubes with a warm, glossy chocolate dip. Made for sharing.',img:'bites',p:[499],packs:['One bowl with dip']}]},
+{id:'brownie-tubs',tab:'Brownie tubs',name:'Brownie tubs',note:'Fudgy brownies only, about 350–400 g',packs:['350–400 g tub'],items:[
+ {id:'tub-nutella',name:'Nutella Brownie Tub',about:'Fudgy brownies only, drizzled with creamy Nutella.',img:'tub-nutty',like:1,p:[549]},
+ {id:'tub-biscoff',name:'Biscoff Brownie Tub',about:'Fudgy brownies only, with caramelised Biscoff spread and biscuit crumble.',img:'tub-biscoff',p:[599]},
+ {id:'tub-double',name:'Double Chocolate Brownie Tub',about:'Fudgy brownies only, with chocolate chunks inside and dark chocolate ganache.',img:'tub-double',p:[549]},
+ {id:'tub-kitkat',name:'KitKat Brownie Tub',about:'Fudgy brownies only, topped with crunchy KitKat and a chocolate drizzle.',img:'tub-drizzle',like:1,p:[599]},
+ {id:'tub-kinder',name:'Kinder Bueno Brownie Tub',about:'Fudgy brownies only, with Nutella spread and Kinder Bueno chunks.',img:'tub-kinder',like:1,p:[649]}]},
+{id:'cheesecakes',tab:'Cheesecakes',name:'Cheesecake jars',note:'200 ml or 350 ml glass jars. Keep refrigerated and serve cold.',packs:['200 ml jar','350 ml jar'],items:[
+ {id:'jar-classic',name:'Classic Cheesecake',about:'Smooth vanilla cream cheese on a golden biscuit base.',img:'jar-classic',p:[299,399]},
+ {id:'jar-biscoff',name:'Biscoff Cheesecake',about:'Lotus Biscoff spread and a crumb crown.',img:'jar-biscoff',p:[399,499]},
+ {id:'jar-blueberry',name:'Blueberry Cheesecake',about:'Topped with glossy blueberry compote.',img:'jar-blueberry',p:[389,489]},
+ {id:'jar-strawberry',name:'Strawberry Cheesecake',about:'Topped with glossy strawberry compote.',img:'jar-strawberry',like:2,p:[349,449]},
+ {id:'jar-nutella',name:'Nutella Cheesecake',about:'Rich Nutella swirled over chilled cream cheese.',img:'jar-nutella',like:1,p:[389,489]},
+ {id:'jar-triple',name:'Triple Chocolate Cheesecake',about:'Three layers of dark and milk chocolate silk.',img:'jar-choc',p:[359,459]}]},
+{id:'tiramisu',tab:'Tiramisu',name:'Tiramisu',note:'200 g or 300 g. Keep refrigerated and serve cold.',packs:['200 g','300 g'],items:[
+ {id:'tiramisu-classic',name:'Tiramisu',about:'Coffee-soaked layers and silky cream, dusted with cocoa.',img:'tiramisu',like:2,p:[329,399]}]},
 {id:'muffins',tab:'Muffins',name:'Muffins',note:'Packs of 3 or 6',packs:['Pack of 3','Pack of 6'],items:[
  {id:'muffin-vanilla',name:'Vanilla Muffin',about:'Soft, light and buttery.',img:'muffin-vanilla',p:[269,499]},
- {id:'muffin-choco-chip',name:'Choco Chip Muffin',about:'Vanilla crumb with dark choco chips.',img:'muffin-chip',p:[329,599]},
- {id:'muffin-double',name:'Double Chocolate Choco Chip Muffin',about:'Rich cocoa, loaded with choco chips.',img:'muffin-double',p:[349,679]},
- {id:'muffin-walnut',name:'Banana Walnut Muffin',about:'Moist banana with toasted walnuts.',img:'muffin-walnut',p:[349,679]},
- {id:'muffin-crumble',name:'Apple Crumble Muffin',about:'Spiced apple with a golden streusel top.',img:'muffin-crumble',p:[399,749]}]},
-{id:'plum-cake',tab:'Plum cake',name:'Plum cake',season:'Seasonal special',note:'600–700 g or 1.0–1.1 kg',packs:['600–700 g','1.0–1.1 kg'],serves:['Serves about 6 to 8','Serves about 12 to 16'],items:[
+ {id:'muffin-choco-chip',name:'Vanilla Choco Chip Muffin',about:'Vanilla crumb with dark choco chips.',img:'muffin-chip',p:[299,549]},
+ {id:'muffin-double',name:'Double Chocolate Choco Chip Muffin',about:'Rich cocoa, loaded with choco chips.',img:'muffin-double',p:[349,649]},
+ {id:'muffin-walnut',name:'Banana Walnut Muffin',about:'Moist banana with toasted walnuts.',img:'muffin-walnut',p:[399,699]},
+ {id:'muffin-crumble',name:'Apple Crumble Muffin',about:'Spiced apple with a golden streusel top.',img:'muffin-crumble',p:[399,699]}]},
+{id:'plum-cake',tab:'Plum cake',name:'Plum cake',season:'Festive special',note:'600–700 g or 1.0–1.1 kg',packs:['600–700 g','1.0–1.1 kg'],serves:['Serves about 6 to 8','Serves about 12 to 16'],items:[
  {id:'plum-alcohol-free',name:'Alcohol-free Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts.',img:'plum-whole',p:[849,1249]},
  {id:'plum-traditional',name:'Traditional Plum Cake',about:'Aromatic spiced cake, loaded with soaked dried fruit and roasted nuts. If you don’t want alcohol, choose the alcohol-free cake.',img:'plum-top',p:[999,1399]}]}];
 /* ====================================================== */
@@ -334,7 +338,7 @@ const wa=t=>`https://wa.me/${SHOP.phone}?text=${encodeURIComponent(t)}`,ask=()=>
 const mark=(x,k=x.egg||'green')=>`<svg class="egg ${k}" viewBox="0 0 20 20" role="img" aria-label="${EGG[k]}"><rect x="1.500" y="1.500" width="17" height="17" rx="2.500"/>${k==='red'?'<path class="t" d="M10 5l5 9H5Z"/>':'<circle cx="10" cy="10" r="4.600"/>'}</svg>`;
 // the egg mark in words and the allergen icons, for one item or for several
 const has=list=>`<div class="has">${[...new Set(list.map(x=>x.egg||'green'))].map(k=>`<span class="kind">${mark({},k)}${EGG[k]}</span>`).join('')}<div><em>Contains</em>${Object.entries(CONTAINS).map(([i,t])=>`<span>${ico(i)}${t}</span>`).join('')}</div></div>`;
-const ITEMS=Object.create(null);MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,fudgy:c.fudgy&&!x.plain}}));
+const ITEMS=Object.create(null);MENU.forEach(c=>c.items.forEach(x=>{ITEMS[x.id]={...x,cat:c,packs:x.packs||c.packs,fudgy:c.fudgy}}));
 
 // ---------- the sliding row on Home: one from each group in turn, only items with a photo of their own ----------
 {const own=MENU.map(c=>c.items.filter(x=>!x.like)),mix=[];for(let i=0;own.some(g=>g[i]);i++)own.forEach(g=>g[i]&&mix.push(g[i]));
@@ -391,9 +395,9 @@ function drawCode(el,text){return qrMaker().then(make=>{const q=make(0,text.leng
 const star='<svg class="star" aria-hidden="true"><use href="#i-star"/></svg>';
 $('tabs').innerHTML=`<a href="#menu">All</a>`+MENU.map(c=>`<a href="#${c.id}">${c.season?star:''}${c.tab}</a>`).join('');
 $('has').innerHTML=has(Object.values(ITEMS));
-const card=x=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<b>${x.name}</b><span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
+const card=(x,solo)=>`<div class="card"><a href="#item-${x.id}"><img src="img/${x.img}-s.webp" alt="" width="420" height="420" loading="lazy" data-pic="${x.id}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<b>${x.name}</b>${solo===true?`<small>${x.about}</small>`:''}<span>${x.p.length>1?'From ':''}${rs(x.p[0])}</span><em class="view" data-view="${x.id}" hidden></em></a></div>`;
 function menu(tab){
- $('list').innerHTML=has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}<h2>${c.name}</h2><p>${c.note}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('')
+ $('list').innerHTML=has(Object.values(ITEMS))+MENU.filter(c=>!tab||c.id===tab).map(c=>`<section${c.season?' class="season"':''}>${c.season?`<span class="tag">${star}${c.season}</span>`:''}<h2>${c.name}</h2><p>${c.note}</p><div class="grid${c.items[1]?'':' solo'}">${c.items.map(x=>card(x,!c.items[1])).join('')}</div></section>`).join('')
  +`<a class="help" data-ask="Hi Kajal! I’d like something that’s not on the menu: a custom size, a party tub or a hamper. Can you help?">${ico('chat')}<span><b>Need a custom size or a hamper?</b>Ask Kajal on WhatsApp</span></a><p class="safe">*${PHOTO}</p>`;
  all('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+(tab||'menu');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const s=a.parentElement;s.scrollTo({left:a.offsetLeft-s.offsetWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}});marks();ask()}
 const marks=()=>all('.view').forEach(b=>{const n=lines().filter(l=>l.x.id===b.dataset.view).reduce((a,l)=>a+l.n,0);b.hidden=!n;b.textContent=`${n} in cart`});
@@ -403,11 +407,11 @@ let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.
 // ---------- one item ----------
 let sel;
 function item(id){const x=ITEMS[id];sel={x,p:0,f:false,n:1};
- $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<span class="ref">*${x.like?'Photo of a similar flavour':'Photo for reference'}</span></div>
+ $('item').innerHTML=`<button type="button" class="back" data-back aria-label="Back to the menu">${ico('back')}</button><div class="body"><div class="shot"><img class="pic" src="img/${x.img}.webp" alt="${x.name}" style="--art:url(img/bg-${x.id}.svg)">${mark(x)}<span class="ref">*${['Photo for reference','Photo of a similar flavour','Sample picture'][x.like||0]}</span></div>
  <div class="info"><h2 id="i-name">${x.name}</h2><p>${x.about}</p>${has([x])}
  ${x.p.length>1?`<fieldset><legend>${x.cat.id==='brownies'||x.cat.id==='muffins'?'Pack':'Size'}</legend>${x.p.map((p,i)=>`<label class="pick"><input type="radio" name="p" id="p${i}" value="${i}"${i?'':' checked'}><span>${x.packs[i]}${x.cat.serves?`<small>${x.cat.serves[i]}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`:`<p>${x.packs[0]}</p>`}
  ${x.fudgy?`<fieldset><legend>Texture</legend><label class="pick"><input type="radio" name="f" id="f0" value="" checked><span>Cakey</span></label><label class="pick"><input type="radio" name="f" id="f1" value="1"><span>Fudgy</span><b>+ ${rs(FUDGY)}</b></label></fieldset>`:''}
- <p class="note" style="margin-top:22px">*${x.like?'The photo shows a similar flavour. ':''}${PHOTO}</p></div></div>
+ <p class="note" style="margin-top:22px">*${x.like===2?PHOTO.replace(/^[^.]+\./,'This is a sample picture.'):(x.like?'The photo shows a similar flavour. ':'')+PHOTO}</p></div></div>
  <div class="foot"><div class="step"><button type="button" data-n="-1" aria-label="One less">${ico('minus')}</button><output id="i-n">1</output><button type="button" data-n="1" aria-label="One more">${ico('plus')}</button></div><button type="button" class="big" id="i-add"></button></div>`;price()}
 const price=()=>{$('i-n').textContent=sel.n;$('i-add').innerHTML=`Add to cart <span>${rs((sel.x.p[sel.p]+(sel.f?FUDGY:0))*sel.n)}</span>`};
 $('item').addEventListener('change',e=>{if(e.target.name==='p')sel.p=+e.target.value;if(e.target.name==='f')sel.f=!!e.target.value;price()});
