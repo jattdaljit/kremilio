@@ -34,7 +34,7 @@ const save=()=>{st.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st)
 // a cart key is item|pack|f (f for fudgy)
 const read=k=>{const [id,p,f]=k.split('|'),x=ITEMS[id];return x&&x.p[p]!==undefined?{key:k,x,n:st.cart[k],price:x.p[p]+(f?FUDGY:0),opt:x.packs[p]+(x.fudgy?f?', fudgy':', cakey':'')}:null};
 const lines=()=>Object.keys(st.cart).map(read).filter(Boolean),count=()=>lines().reduce((a,l)=>a+l.n,0),total=()=>lines().reduce((a,l)=>a+l.n*l.price,0);
-const put=(k,d)=>{const n=Math.min(50,(st.cart[k]||0)+d);if(n>0)st.cart[k]=n;else delete st.cart[k];save();navigator.vibrate?.(8);bar();marks()};
+const put=(k,d)=>{const n=Math.min(50,(st.cart[k]||0)+d);if(n>0)st.cart[k]=n;else delete st.cart[k];save();navigator.vibrate?.(8);bar()};
 // days, counted in Indian time
 const ist=()=>new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),today=()=>{const d=ist();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),days=()=>[1,2,3,4,5,6,7].map(i=>{const t=today();return new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)}),day=()=>days().find(d=>iso(d)===st.day)||days()[0];
@@ -42,7 +42,7 @@ const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),days=()=>[1,
 // ---------- which device this is: phones go straight to WhatsApp, laptops and tablets show a code to scan ----------
 // an iPad calls itself a Mac, so anything that doesn't say it's a phone counts as a big screen, unless it is a small touch screen
 const phone=/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
-if(!phone){$('how2').textContent='Tap Place order and scan the code with your phone. Your cart opens there.';$('how3').textContent='Tap Place on WhatsApp, press send, and Kajal confirms it with you.'}
+if(!phone){$('how2').textContent='Click the cart at the top, then Place order, and scan the code with your phone. Your cart opens there.';$('how3').textContent='Tap Place on WhatsApp, press send, and Kajal confirms it with you.'}
 
 // ---------- moving the cart from a big screen to a phone: the whole order travels inside the link, nothing is stored online ----------
 let arrived=false;
@@ -61,9 +61,9 @@ $('tabs').innerHTML=tabsHTML();
 $('has').innerHTML=has(Object.values(ITEMS));
 function menu(tab,keep){
  if(!keep)$('list').innerHTML=listHTML(tab);
- all('#tabs a').forEach(a=>{const on=a.dataset.h===(tab||'menu');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const s=a.parentElement;s.scrollTo({left:a.offsetLeft-s.offsetWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}});marks();ask()}
-const marks=()=>all('.view').forEach(b=>{const n=lines().filter(l=>l.x.id===b.dataset.view).reduce((a,l)=>a+l.n,0);b.hidden=!n;b.textContent=`${n} in cart`});
-function bar(){const n=count(),g=$('go');g.classList.toggle('on',n>0);g.innerHTML=n?`<span><small>${n} item${n>1?'s':''}</small><b>${rs(total())}</b></span><em>Order now</em>`:ico('bag')+'Cart is empty';if(n){g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}}
+ all('#tabs a').forEach(a=>{const on=a.dataset.h===(tab||'menu');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const s=a.parentElement;s.scrollTo({left:a.offsetLeft-s.offsetWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}});ask()}
+// the cart at the top: the number is left out when it is empty
+let had=null;function bar(){const n=count(),g=$('go'),b=$('go-n'),more=had!==null&&n>had;had=n;b.hidden=!n;b.textContent=n?n>99?'99+':n:'';g.setAttribute('aria-label',n?`Cart, ${n} item${n>1?'s':''}, ${rs(total())}`:'Cart, empty');if(more){g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}}
 let tt;const toast=(t,ms=1700)=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms)};
 
 // ---------- one item ----------
@@ -147,16 +147,17 @@ $('cart').addEventListener('input',e=>{if(e.target.id==='addr')st.addr=e.target.
 $('cart').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,k=b.closest('.line')?.dataset.k;let hit=true;
  if(d.d)put(k,+d.d);else if('rm'in d)put(k,-99);else if(d.how)st.how=d.how;else if('unloc'in d)st.loc=null,st.near=null,where();else if(d.day)st.day=d.day;
  else if('copy'in d)return void copy(message().replace(/\*/g,''));
- else if('loc'in d)return locate();else if('new'in d){arrived=false;st=fresh();save();bar();where();marks();return go('menu')}else hit=false;
+ else if('loc'in d)return locate();else if('new'in d){arrived=false;st=fresh();save();bar();where();return go('menu')}else hit=false;
  if(hit){save();cart()}if(b.id==='placeit')setTimeout(()=>go('sent'),350)});
 
 // ---------- moving between pages; the site opens on Home, and the phone's back button works too ----------
 const trail=[];let now=null,base='menu';
 const OVER=['cart','scan','sent','ask'],known=h=>h in AT||OVER.includes(h);
 // which page the address stands for: /eggless-tiramisu/, or an older link such as #item-tiramisu-classic
-const here=()=>{const x=location.hash.slice(1);if(known(x))return x;if(SITE.hash)return 'home';const p=location.pathname.slice(SITE.root.length).replace(/index\.html$/,'').replace(/([^/])$/,'$1/');return BY[p]||'home'};
+const atPath=()=>{const p=location.pathname.slice(SITE.root.length).replace(/index\.html$/,'').replace(/([^/])$/,'$1/');return BY[p]||'home'};
+const here=()=>{const x=location.hash.slice(1);if(known(x))return x;return SITE.hash?'home':atPath()};
 const url=h=>SITE.hash||OVER.includes(h)?location.pathname+'#'+h:to(h);
-const go=h=>{if(here()===h)return route();if(SITE.hash){location.hash=h;return}history.pushState(null,'',url(h));route()},back=()=>{if(trail.length)history.back();else go(base)};
+const go=h=>{if(here()===h)return route();if(SITE.hash){location.hash=h;return}history.pushState(null,'',url(h));route()},back=()=>{if(trail.length)history.back();else go(OVER.includes(now)&&!arrived&&!SITE.hash?atPath():base)};
 // links work as usual with a new tab; a plain tap changes the page without loading it again
 addEventListener('click',e=>{const a=e.target.closest('a[data-h]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(['menu','home'].includes(a.dataset.h))scrollTo(0,0);go(a.dataset.h)});
 addEventListener('click',e=>{if(e.target.closest('[data-back]')||e.target===$('shade'))back()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shade').hidden)back()});
@@ -170,7 +171,7 @@ function route(){
  const draw=()=>{
   if(!over&&(h!==base||was===null)){const top=base==='home';base=h;$('home').hidden=h!=='home';$('menu').hidden=h==='home';if(h!=='home'){const y=$('menu').querySelector('.top').offsetHeight;menu(h==='menu'?'':h,drawn);if(top&&was!==null)scrollTo(0,0);else if(was!==null&&scrollY>y)scrollTo(0,y)}else{slider();if(was!==null)scrollTo(0,0)}}
   if(was===null&&over){menu('',drawn);$('home').hidden=true;$('menu').hidden=false} // opened from a link to one item or the cart
-  if(id)item(id,drawn);if(h==='cart')cart();if(h==='scan')scan();if(h==='sent')sent();if(h==='ask')askPage();$('item').hidden=!id;$('cart').hidden=!order;$('shade').hidden=!over;$('app').inert=over;document.documentElement.classList.toggle('lock',!!over);
+  if(id){if(OVER.includes(was)&&sel?.x.id===id){mine();price()}else item(id,drawn)}if(h==='cart')cart();if(h==='scan')scan();if(h==='sent')sent();if(h==='ask')askPage();$('item').hidden=!id;$('cart').hidden=!order;$('shade').hidden=!over;$('go').hidden=order;$('app').inert=over;document.documentElement.classList.toggle('lock',!!over);
   if(!order)document.title=titleOf(h);
   for(const [e,on] of [['n-home',base==='home'],['n-menu',base!=='home']])on?$(e).setAttribute('aria-current','page'):$(e).removeAttribute('aria-current');
   all('[data-pic]').forEach(i=>i.style.viewTransitionName='');if(wasItem&&!over){const p=pic(wasItem);if(p)p.style.viewTransitionName='pic'}
@@ -182,6 +183,8 @@ for(const e of ['popstate','hashchange'])addEventListener(e,()=>{if(here()!==now
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
 if(st.loc){st.loc.km=far(st.loc.a,st.loc.b);st.near=isFree(st.loc.km)} // a saved location is measured again, in case the kitchen's point has changed
 bar();where();ask();route();
-hot?.ready?.(d=>{if(d&&d.cart&&!Object.keys(st.cart).length){st={...st,...d};bar();where();marks();if(now==='cart')cart()}});
+// once the tabs reach the top of the screen, they leave room for the cart
+new IntersectionObserver(([e])=>document.querySelector('.tabs').classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.bottom<=0)).observe(document.querySelector('.top'));
+hot?.ready?.(d=>{if(d&&d.cart&&!Object.keys(st.cart).length){st={...st,...d};bar();where();if(now==='cart')cart()}});
 document.documentElement.classList.remove('hold');
 }

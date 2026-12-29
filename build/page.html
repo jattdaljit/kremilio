@@ -1,7 +1,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.500a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5Z"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 13h14l-1.500 7h-11ZM4.500 13c-1.500-3 .5-5 2.500-5 .5-3 3-4.500 5-4.500S16.500 5 17 8c2 0 4 2 2.500 5"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.500 8h13l1 12h-15ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.800 4H5l2.200 10.300a1.500 1.500 0 0 0 1.500 1.200h8.400a1.500 1.500 0 0 0 1.500-1.200L20.200 7.500H5.800"/><circle cx="9.700" cy="19.300" r="1.200"/><circle cx="16.300" cy="19.300" r="1.200"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2.600"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.600"/></symbol>
@@ -33,15 +33,16 @@
   <a class="follow" href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-camera"/></svg><b>@kremiliobykajal</b><span>See our latest bakes on Instagram</span><i class="big" style="font-style:normal">Follow us</i></a>
   <div class="about">
    <h2>How to order</h2>
-   <ol><li><i>1</i>Open an item, choose the size and add it to your cart.</li><li><i>2</i><span id="how2">Tap Place on WhatsApp. It opens with your order typed in.</span></li><li><i>3</i><span id="how3">Press send, and Kajal confirms it with you.</span></li></ol>
+   <ol><li><i>1</i>Open an item, choose the size and add it to your cart.</li><li><i>2</i><span id="how2">Tap the cart at the top, then Place on WhatsApp. It opens with your order typed in.</span></li><li><i>3</i><span id="how3">Press send, and Kajal confirms it with you.</span></li></ol>
    <h2>Good to know</h2>
    <div id="has">{{has}}</div>
    <dl><div><dt>Orders</dt><dd>Pre-order at least a day ahead</dd></div><div><dt>Delivery</dt><dd>Free within 3 km of Kondapur. Further away, it comes by Rapido and you pay the fare.</dd></div><div><dt>Pickup</dt><dd>Kondapur, Hyderabad</dd></div><div><dt>WhatsApp</dt><dd><a data-ask="Hi Kajal! I have a question.">+91 70939 90902</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kremiliobykajal/" target="_blank" rel="noopener">@kremiliobykajal</a></dd></div></dl>
   </div>
  </div>
 </main>
-<nav class="bar" aria-label="Main"><a href="{{to:home}}" data-h="home" id="n-home"{{on:home}}><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="{{to:menu}}" data-h="menu" id="n-menu"{{on:menu}}><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</a><a href="#cart" data-h="cart" id="go"></a></nav>
+<nav class="bar" aria-label="Main"><a href="{{to:home}}" data-h="home" id="n-home"{{on:home}}><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="{{to:menu}}" data-h="menu" id="n-menu"{{on:menu}}><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</a></nav>
 </div>
+<a class="go" href="#cart" data-h="cart" id="go" aria-label="Cart, empty"><svg aria-hidden="true"><use href="#i-cart"/></svg><b id="go-n" hidden></b></a>
 <div class="shade" id="shade"{{hide:item}}></div>
 <div class="page" id="item" role="dialog" aria-modal="true" aria-labelledby="i-name"{{hide:item}}>{{item}}</div>
 <div class="page" id="cart" role="dialog" aria-modal="true" aria-labelledby="c-name" hidden></div>
