@@ -32,7 +32,7 @@ const KEY='kremilio-order',fresh=()=>({cart:{},how:'delivery',near:null,loc:null
 let st=fresh();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cart&&Date.now()-s.at<2592e5)st={...st,...s};if(!st.loc)st.near=null}catch{}
 const save=()=>{st.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 // a cart key is item|pack|f (f for fudgy)
-const read=k=>{const [id,p,f]=k.split('|'),x=ITEMS[id];return x&&x.p[p]!==undefined?{key:k,x,n:st.cart[k],price:x.p[p]+(f?FUDGY:0),opt:x.packs[p]+(x.fudgy?f?', fudgy':', cakey':'')}:null};
+const read=k=>{const [id,p,f]=k.split('|'),x=ITEMS[id];return x&&x.p[p]!==undefined?{key:k,x,n:st.cart[k],price:x.p[p]+(f?FUDGY:0),opt:x.packs[p]+(x.fudgy?f?', fudgy':', cakey':'')+(x.egg?', '+EGG[x.egg].toLowerCase():'')}:null};
 const lines=()=>Object.keys(st.cart).map(read).filter(Boolean),count=()=>lines().reduce((a,l)=>a+l.n,0),total=()=>lines().reduce((a,l)=>a+l.n*l.price,0);
 const put=(k,d)=>{const n=Math.min(50,(st.cart[k]||0)+d);if(n>0)st.cart[k]=n;else delete st.cart[k];save();navigator.vibrate?.(8);bar()};
 // days, counted in Indian time

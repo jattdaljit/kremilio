@@ -38,7 +38,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:no
 .card a{display:block;text-decoration:none}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:var(--art) center/cover,var(--plate);outline:1px solid #c29a5540;outline-offset:-1px}
 .card b{display:block;font-weight:600;font-size:16.500px;line-height:1.25;margin-top:10px}
-.card span{display:block;color:var(--mut);margin-top:2px}
+.card span{display:block;color:var(--mut);margin-top:2px}.card small{display:block;color:var(--ink);font-size:14.500px}
 .card{container-type:inline-size}
 .solo{grid-template-columns:minmax(0,520px)}.solo a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:center}.solo a{grid-template-rows:1fr auto auto 1fr}.solo img{grid-row:1/5}.solo b{align-self:end;margin:0;font-size:19px}.solo small{margin-top:4px;color:var(--mut);font-size:15px;line-height:1.35}.solo .card span{margin-top:8px}.solo a::after{content:''}.solo .card .egg{right:calc(50% + 18px)}
 .card img{transition:transform .2s}.card a:active img{transform:scale(.97)}
